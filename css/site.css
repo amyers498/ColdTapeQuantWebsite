@@ -287,6 +287,30 @@ tbody th { font-weight: 600; width: 26%; }
 /* Archive */
 .archive-list { display: grid; gap: 22px; }
 .archive-links { margin: 10px 0 0; }
+.archive-toggle {
+  font-family: var(--sans);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-underline-offset: 0.18em;
+}
+.archive-toggle:hover { color: var(--bronze-ink); }
+.archive-inline {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.archive-inline .page-head,
+.archive-inline .section { padding-left: 0; padding-right: 0; }
+.archive-inline .wrap { padding-left: 0; padding-right: 0; max-width: none; }
 
 /* Motion */
 html.motion-ok body.page-enter { animation: page-fade-in .28s ease; }

@@ -1,4 +1,4 @@
-/* Reads the research archive index. Does not load report bodies onto this page. */
+/* Reads the research archive index and renders each edition inline on this page. */
 (function () {
   "use strict";
 
@@ -33,7 +33,38 @@
     return true;
   }
 
-  function renderEdition(edition) {
+  function rewriteRelativeUrls(container, editionUrl) {
+    var base = new URL(editionUrl, window.location.href);
+    container.querySelectorAll("[href], [src]").forEach(function (node) {
+      ["href", "src"].forEach(function (attr) {
+        var value = node.getAttribute(attr);
+        if (!value || value.charAt(0) === "#" || /^[a-z][a-z0-9+.-]*:/i.test(value)) return;
+        try {
+          node.setAttribute(attr, new URL(value, base).pathname);
+        } catch (err) {
+          node.removeAttribute(attr);
+        }
+      });
+    });
+  }
+
+  function extractEditionMain(html, editionUrl) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    doc.querySelectorAll("script").forEach(function (script) {
+      script.remove();
+    });
+    var source = doc.getElementById("main") || doc.body;
+    var fragment = document.createDocumentFragment();
+    Array.prototype.forEach.call(source.childNodes, function (node) {
+      fragment.appendChild(document.importNode(node, true));
+    });
+    var holder = document.createElement("div");
+    holder.appendChild(fragment);
+    rewriteRelativeUrls(holder, editionUrl);
+    return holder;
+  }
+
+  function renderEdition(edition, index) {
     var item = document.createElement("article");
     item.className = "archive-item card";
 
@@ -51,22 +82,86 @@
     var links = document.createElement("p");
     links.className = "archive-links";
 
-    var htmlLink = document.createElement("a");
-    htmlLink.href = edition.html;
-    htmlLink.textContent = "Read edition";
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "archive-toggle";
+    toggle.id = "archive-toggle-" + index;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "archive-inline-" + index);
+    toggle.textContent = "Read edition";
 
     var pdfLink = document.createElement("a");
     pdfLink.href = edition.pdf;
     pdfLink.textContent = "PDF";
 
-    links.appendChild(htmlLink);
+    links.appendChild(toggle);
     links.appendChild(document.createTextNode(" · "));
     links.appendChild(pdfLink);
+
+    var inline = document.createElement("div");
+    inline.className = "archive-inline";
+    inline.id = "archive-inline-" + index;
+    inline.hidden = true;
+    inline.setAttribute("role", "region");
+    inline.setAttribute("aria-labelledby", toggle.id);
+
+    var loaded = false;
+
+    function setOpen(open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      inline.hidden = !open;
+      item.classList.toggle("is-open", open);
+      toggle.textContent = open ? "Hide edition" : "Read edition";
+    }
+
+    function showUnavailable() {
+      inline.replaceChildren();
+      var message = document.createElement("p");
+      message.className = "unavailable";
+      message.textContent = "This edition could not be read on this page.";
+      inline.appendChild(message);
+    }
+
+    function loadInline() {
+      if (loaded) return Promise.resolve();
+      return fetch(edition.html, { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("unreadable");
+          return response.text();
+        })
+        .then(function (html) {
+          var content = extractEditionMain(html, edition.html);
+          inline.replaceChildren(content);
+          loaded = true;
+        })
+        .catch(function () {
+          showUnavailable();
+        });
+    }
+
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") !== "true";
+      if (!open) {
+        setOpen(false);
+        return;
+      }
+      loadInline().then(function () {
+        setOpen(true);
+      });
+    });
+
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
 
     item.appendChild(kicker);
     item.appendChild(title);
     item.appendChild(meta);
     item.appendChild(links);
+    item.appendChild(inline);
     return item;
   }
 
@@ -88,8 +183,8 @@
       setStatus("");
       if (!listEl) return;
       var frag = document.createDocumentFragment();
-      editions.forEach(function (edition) {
-        frag.appendChild(renderEdition(edition));
+      editions.forEach(function (edition, index) {
+        frag.appendChild(renderEdition(edition, index));
       });
       listEl.replaceChildren(frag);
     })

@@ -18,7 +18,7 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | File | Page | Contents |
 |---|---|---|
 | `index.html` | Home | Identity statement, launch date, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. No report bodies. |
+| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. Editions are readable inline on this page, with a PDF link. No report bodies are posted before launch. |
 | `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Summary figures show **Data unavailable**. Holdings read `data/holdings.json`. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research desk, focus areas (Energy; Power & Infrastructure; Industrials & AI Physical Infrastructure), method, model portfolio books. The Founder is not named. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
@@ -71,13 +71,13 @@ Schema:
 
 - If `status` is `"unavailable"`, or the file cannot be read, the page shows **Data unavailable**.
 - If `status` is `"available"` and `holdings` is empty, the page says there are no open model holdings as of that time.
-- The current file is an unavailable snapshot. Do not invent holdings. Replace the file with the sanitized snapshot when it is supplied.
+- `data/holdings.json` is the sanitized snapshot generated on the desk side. It currently records the available snapshot.
 
 To update holdings, replace `data/holdings.json` only. No site rebuild is required.
 
 ## Research archive
 
-`research.html` reads `data/archive.json` and lists editions. The current index is empty. Reports are not posted until after January 4, 2027.
+`research.html` reads `data/archive.json` and lists editions. Each listed edition can be read inline on the Research page itself, and the matching PDF remains linked. The current index is empty. Reports are not posted until after January 4, 2027.
 
 To add an edition after launch, with Founder approval:
 
@@ -114,7 +114,7 @@ X, Instagram, and LinkedIn are named in the footer and remain inactive. The inte
 ## Compliance rules applied
 
 - Percentages only. No dollar amounts, account balances, share/coin counts, account identifiers, or credentials anywhere in the site.
-- Only verified desk data. No verified performance dataset was found, so the performance summary shows "Data unavailable". The holdings snapshot is unavailable.
+- Only verified desk data. No verified performance dataset was found, so the performance summary shows "Data unavailable". `data/holdings.json` is the sanitized snapshot generated on the desk side and currently records the available snapshot.
 - Standard disclaimer, verbatim:
 
   > Cold Tape Quantitative ("CTQ") is an independent research publication—not a registered investment adviser, broker-dealer, or fiduciary—published solely for impersonal, educational, and informational purposes under the Publisher's Exemption, not as investment advice or a solicitation. All portfolio weights and returns reflect a hypothetical paper-trading model portfolio reported strictly in percentages, and simulated performance is not indicative of future results. CTQ or its founder may hold or trade mentioned securities, options, or digital assets in real-money accounts without notice.
@@ -136,7 +136,7 @@ This draft is stored on `main` in the private GitHub repository `amyers498/ColdT
 
 - Keep the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) and the `noindex, nofollow` tag until the January 4, 2027 launch. Remove them only with Founder approval.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
-- Replace `data/holdings.json` only with a sanitized snapshot. Never place API credentials in the site.
+- Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
 - Add social links only after official accounts exist and are confirmed.
 - Post reports only after January 4, 2027, and only with Founder approval.
 - Founder approval is required before any live public change.
