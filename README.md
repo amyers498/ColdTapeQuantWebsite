@@ -5,25 +5,25 @@ Public launch: Monday, January 4, 2027. Reports are not posted until after launc
 
 ## Preview locally
 
-From this folder (`/workspace/ctq/site`):
+From the repository root:
 
 ```bash
-cd /workspace/ctq/site
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8765/ in a browser. Opening `index.html` directly from disk also works, because every path is relative.
+Then open http://127.0.0.1:8765/ in a browser. A local server is required for the holdings snapshot and research archive, which are read with `fetch`. Opening a page from disk still shows the static copy, with holdings and archive falling back to their unavailable or empty states.
 
 ## Pages
 
 | File | Page | Contents |
 |---|---|---|
 | `index.html` | Home | Identity statement, launch date, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, teaser note (teasers begin once social accounts are up; no social links), empty archive. No report bodies. |
-| `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Every figure shows **Data unavailable** because no verified performance dataset exists yet. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
-| `about.html` | About & Method | Independent research desk, focus areas (Energy; Power & Infrastructure; Industrials & AI Physical Infrastructure), method, model portfolio books. |
+| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. No report bodies. |
+| `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Summary figures show **Data unavailable**. Holdings read `data/holdings.json`. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
+| `about.html` | About & Method | Independent research desk, focus areas (Energy; Power & Infrastructure; Industrials & AI Physical Infrastructure), method, model portfolio books. The Founder is not named. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
+| `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. No report content. |
 
 Every page carries the full standard disclaimer and the standalone legend in the footer, a "Pre-launch draft" ribbon, and `<meta name="robots" content="noindex, nofollow">`.
 
@@ -33,28 +33,89 @@ Every page carries the full standard disclaimer and the standalone legend in the
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
   css/site.css
-  assets/img/    official logo lockups, Option B monogram, favicons (derived from brand/official)
-  assets/fonts/  Cormorant Garamond (variable) and Source Sans Pro, subset to WOFF
+  js/site.js  js/holdings.js  js/archive.js
+  data/holdings.json
+  data/archive.json
+  research/edition-template.html
+  research/editions/     HTML editions, added after launch
+  research/pdf/          matching PDFs, added after launch
+  assets/img/            official logo lockups, Option B monogram, favicons
+  assets/fonts/          Cormorant Garamond (variable) and Source Sans Pro, subset to WOFF
   README.md
   .gitignore
 ```
 
-Static HTML and CSS only. No JavaScript, no build step, no third-party requests, no analytics, no forms.
+Static HTML and CSS, with a small amount of self-hosted JavaScript. No build step, no third-party requests, no analytics, no forms. Motion respects `prefers-reduced-motion`.
+
+## Holdings snapshot
+
+The Performance page reads `data/holdings.json`. The browser never calls a brokerage API, and the site contains no API credentials.
+
+Schema:
+
+```json
+{
+  "schema": "ctq-public-holdings",
+  "version": 1,
+  "status": "available",
+  "as_of": "ISO 8601 timestamp",
+  "as_of_label": "human-readable Central Time label",
+  "model": "Hypothetical paper model portfolio",
+  "holdings": [
+    {"ticker": "XOM", "book": "Core" | "Tactical" | "Meme", "weight_pct": number, "return_pct": number}
+  ]
+}
+```
+
+`status` is `"available"` or `"unavailable"`. `book` is `"Core"`, `"Tactical"`, or `"Meme"`. The page shows only ticker, book, percent weight, and percent return. Each row expands by click or keyboard to the same fields.
+
+- If `status` is `"unavailable"`, or the file cannot be read, the page shows **Data unavailable**.
+- If `status` is `"available"` and `holdings` is empty, the page says there are no open model holdings as of that time.
+- The current file is an unavailable snapshot. Do not invent holdings. Replace the file with the sanitized snapshot when it is supplied.
+
+To update holdings, replace `data/holdings.json` only. No site rebuild is required.
+
+## Research archive
+
+`research.html` reads `data/archive.json` and lists editions. The current index is empty. Reports are not posted until after January 4, 2027.
+
+To add an edition after launch, with Founder approval:
+
+1. Copy `research/edition-template.html` to `research/editions/<id>.html`. Fill the placeholders. Keep the required disclaimer, standalone legend, percentages-only rule, pre-launch strip, and `noindex` tag until launch.
+2. Place the matching PDF at `research/pdf/<id>.pdf`.
+3. Add an entry to `data/archive.json`:
+
+```json
+{
+  "id": "weekly-2027-01-09",
+  "type": "weekly",
+  "title": "Weekly report — January 9, 2027",
+  "published": "2027-01-09",
+  "html": "research/editions/weekly-2027-01-09.html",
+  "pdf": "research/pdf/weekly-2027-01-09.pdf"
+}
+```
+
+`type` is `weekly`, `monthly`, `quarterly`, or `annual`. Quarterly letters are issued in April, July, and October. The annual letter is issued in January. Do not add actual report content before launch.
+
+## Social accounts
+
+X, Instagram, and LinkedIn are named in the footer and remain inactive. The intended X handle is `@coldtapequant`; it is not an active link. Instagram and LinkedIn have no confirmed handles.
 
 ## Brand
 
-- Kit: Heritage Institutional Serif, `/workspace/ctq/brand/official/`.
+- Kit: Heritage Institutional Serif.
 - Colors: midnight navy `#0C1B33`, burnished bronze `#9A7B4F`, archival cream `#FAF8F3`.
-- Header/footer wordmark: official lockup `ctq_official_transparent_navy.png` / `ctq_official_transparent_white.png`, trimmed to its ink bounds and resized (artwork unchanged).
-- Hero monogram: **Option B — Bespoke Editorial Ligature**, from `ctq_official_avatar_transparent_navy.png`.
-- Favicon / Apple touch icon: Option B monogram on cream, from `ctq_official_avatar_cream.png`.
-- Type: Cormorant Garamond for headlines and body, Source Sans Pro for labels and navigation. These are the families used by the launch teaser cards (`brand/launch_teasers/build_launch_teasers.py`). Both are open-source fonts under the SIL Open Font License.
+- Header/footer wordmark: official lockup, trimmed to its ink bounds and resized (artwork unchanged).
+- Hero monogram: **Option B — Bespoke Editorial Ligature**.
+- Favicon / Apple touch icon: Option B monogram on cream.
+- Type: Cormorant Garamond for headlines and body, Source Sans Pro for labels and navigation. Both are open-source fonts under the SIL Open Font License.
 
 ## Compliance rules applied
 
-- Percentages only. No dollar amounts, account balances, share/coin counts, account identifiers, or credentials anywhere in the site. `/workspace/ctq/.env` was not read into or copied to the site.
-- Only verified desk data. No verified performance dataset was found, so the performance page shows "Data unavailable". The Issue 00 mock figures are labeled illustrative placeholder data and were not used.
-- Standard disclaimer, verbatim from `drive_sync/01_Research_Letters/CTQ_editorial_template.md`:
+- Percentages only. No dollar amounts, account balances, share/coin counts, account identifiers, or credentials anywhere in the site.
+- Only verified desk data. No verified performance dataset was found, so the performance summary shows "Data unavailable". The holdings snapshot is unavailable.
+- Standard disclaimer, verbatim:
 
   > Cold Tape Quantitative ("CTQ") is an independent research publication—not a registered investment adviser, broker-dealer, or fiduciary—published solely for impersonal, educational, and informational purposes under the Publisher's Exemption, not as investment advice or a solicitation. All portfolio weights and returns reflect a hypothetical paper-trading model portfolio reported strictly in percentages, and simulated performance is not indicative of future results. CTQ or its founder may hold or trade mentioned securities, options, or digital assets in real-money accounts without notice.
 
@@ -75,5 +136,7 @@ This draft is stored on `main` in the private GitHub repository `amyers498/ColdT
 
 - Keep the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) and the `noindex, nofollow` tag until the January 4, 2027 launch. Remove them only with Founder approval.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
+- Replace `data/holdings.json` only with a sanitized snapshot. Never place API credentials in the site.
 - Add social links only after official accounts exist and are confirmed.
+- Post reports only after January 4, 2027, and only with Founder approval.
 - Founder approval is required before any live public change.
