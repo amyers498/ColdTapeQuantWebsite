@@ -1,6 +1,6 @@
-# Cold Tape Quantitative — website (local pre-launch draft)
+# Cold Tape Quantitative — website (pre-launch draft)
 
-Status: **Draft for Founder review. Not for publication.** Nothing in this folder has been deployed, published, uploaded, or pushed.
+Status: **Draft for Founder review. Not for publication.** This draft is stored in the private GitHub repository `amyers498/ColdTapeQuantWebsite`. It has not been deployed or published publicly.
 Public launch: Monday, January 4, 2027. Reports are not posted until after launch.
 
 ## Preview locally
@@ -69,12 +69,11 @@ Static HTML and CSS only. No JavaScript, no build step, no third-party requests,
 
 ## Repository readiness
 
-The intended repository is the private GitHub repo `amyers498/ColdTapeQuantWebsite`. This folder is ready to be copied into it as-is. It contains no secrets, no `.env`, and no git history. Nothing has been uploaded or pushed.
+This draft is stored on `main` in the private GitHub repository `amyers498/ColdTapeQuantWebsite`. It contains no secrets and no `.env`. The repository is private, GitHub Pages is off, and the site has not been deployed or published publicly.
 
 ## Before public launch (checklist)
 
-- Remove the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) once the Founder approves.
-- Remove `noindex, nofollow` from each page when the site is meant to be indexed.
+- Keep the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) and the `noindex, nofollow` tag until the January 4, 2027 launch. Remove them only with Founder approval.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Add social links only after official accounts exist and are confirmed.
 - Founder approval is required before any live public change.
