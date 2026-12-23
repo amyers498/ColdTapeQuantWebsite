@@ -284,6 +284,106 @@ tbody th { font-weight: 600; width: 26%; }
 .holding-detail dt { font-family: var(--sans); font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .holding-detail dd { margin: 0; }
 
+/* The Desk */
+.desk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 28px;
+  align-items: start;
+}
+.desk-diagram {
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  padding: 22px 18px 18px;
+}
+.desk-rank { display: flex; justify-content: center; }
+.desk-stem {
+  width: 1px;
+  height: 22px;
+  margin: 0 auto;
+  background: var(--bronze);
+}
+.desk-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.desk-group { display: grid; gap: 8px; align-content: start; }
+.desk-group-label {
+  font-family: var(--sans);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bronze-ink);
+  margin: 0 0 2px;
+}
+.desk-node {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  background: var(--cream);
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.desk-node-founder {
+  width: min(100%, 280px);
+  text-align: center;
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--cream);
+}
+.desk-node:hover, .desk-node.is-selected {
+  border-color: var(--bronze);
+  background: #fff;
+}
+.desk-node-founder:hover, .desk-node-founder.is-selected {
+  background: #16294a;
+  border-color: var(--bronze);
+  color: var(--cream);
+}
+.desk-role {
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--bronze-ink);
+}
+.desk-node-founder .desk-role { color: var(--bronze-on-navy); }
+.desk-name { font-size: 1.15rem; line-height: 1.2; }
+.desk-cover { font-size: .98rem; color: var(--muted); }
+.desk-detail {
+  margin-top: 16px;
+  padding: 16px 16px 6px;
+  border-top: 1px solid var(--rule);
+  background: var(--cream);
+}
+.desk-detail h3 { margin-bottom: .35em; }
+.desk-flow {
+  border-top: 1px solid var(--bronze);
+  padding-top: 16px;
+}
+.desk-steps { margin-bottom: 0; }
+.edition-standing {
+  font-family: var(--sans);
+  font-size: .92rem;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .desk-layout { grid-template-columns: 1fr; }
+  .desk-groups { grid-template-columns: 1fr; }
+}
+
 /* Archive */
 .archive-list { display: grid; gap: 22px; }
 .archive-links { margin: 10px 0 0; }
@@ -322,7 +422,7 @@ html.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .
 html.js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav a, .btn, .card, .footer-nav a, .holding-toggle, html.js .reveal {
+  .nav a, .btn, .card, .footer-nav a, .holding-toggle, .desk-node, html.js .reveal {
     transition: none;
   }
   html.motion-ok body.page-enter, html.motion-ok body.page-leave { animation: none; }

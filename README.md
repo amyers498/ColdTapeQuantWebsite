@@ -17,13 +17,13 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 
 | File | Page | Contents |
 |---|---|---|
-| `index.html` | Home | Identity statement, launch date, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. Editions are readable inline on this page, with a PDF link. No report bodies are posted before launch. |
+| `index.html` | Home | Identity statement, launch date, AI-and-founder opening, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
+| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
 | `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Summary figures show **Data unavailable**. Holdings read `data/holdings.json`. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
-| `about.html` | About & Method | Independent research desk, focus areas (Energy; Power & Infrastructure; Industrials & AI Physical Infrastructure), method, model portfolio books. The Founder is not named. |
+| `about.html` | About & Method | Independent research firm powered by AI, with a human founder. The Desk section (`about.html#the-desk`) shows the Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. The Founder is not named. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
-| `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. No report content. |
+| `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. |
 
 Every page carries the full standard disclaimer and the standalone legend in the footer, a "Pre-launch draft" ribbon, and `<meta name="robots" content="noindex, nofollow">`.
 
@@ -33,7 +33,7 @@ Every page carries the full standard disclaimer and the standalone legend in the
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
   css/site.css
-  js/site.js  js/holdings.js  js/archive.js
+  js/site.js  js/holdings.js  js/archive.js  js/desk.js
   data/holdings.json
   data/archive.json
   research/edition-template.html
@@ -81,7 +81,7 @@ To update holdings, replace `data/holdings.json` only. No site rebuild is requir
 
 To add an edition after launch, with Founder approval:
 
-1. Copy `research/edition-template.html` to `research/editions/<id>.html`. Fill the placeholders. Keep the required disclaimer, standalone legend, percentages-only rule, pre-launch strip, and `noindex` tag until launch.
+1. Copy `research/edition-template.html` to `research/editions/<id>.html`. Fill the placeholders. Keep the required disclaimer, standalone legend, percentages-only rule, standing AI-and-Founder line, pre-launch strip, and `noindex` tag until launch. The Research archive also inserts that standing line with each inline edition.
 2. Place the matching PDF at `research/pdf/<id>.pdf`.
 3. Add an entry to `data/archive.json`:
 

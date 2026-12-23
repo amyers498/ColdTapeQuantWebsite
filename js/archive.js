@@ -64,6 +64,24 @@
     return holder;
   }
 
+  var STANDING_LINE = "Prepared by CTQ's AI research desks under the Founder's mandate. Reviewed by the Founder before publication.";
+
+  function standingLine() {
+    var line = document.createElement("p");
+    line.className = "edition-standing";
+    line.textContent = STANDING_LINE;
+    return line;
+  }
+
+  function ensureStandingLine(container) {
+    var existing = container.querySelector(".edition-standing");
+    if (existing) {
+      existing.textContent = STANDING_LINE;
+      return;
+    }
+    container.insertBefore(standingLine(), container.firstChild);
+  }
+
   function renderEdition(edition, index) {
     var item = document.createElement("article");
     item.className = "archive-item card";
@@ -131,6 +149,7 @@
         })
         .then(function (html) {
           var content = extractEditionMain(html, edition.html);
+          ensureStandingLine(content);
           inline.replaceChildren(content);
           loaded = true;
         })
@@ -160,6 +179,7 @@
     item.appendChild(kicker);
     item.appendChild(title);
     item.appendChild(meta);
+    item.appendChild(standingLine());
     item.appendChild(links);
     item.appendChild(inline);
     return item;
