@@ -75,6 +75,11 @@
       role: "Audience Growth, AI desk",
       name: "Priya",
       copy: "Studies how readers find and use the research and recommends how to reach them."
+    },
+    simon: {
+      role: "Strategy, AI desk",
+      name: "Simon",
+      copy: "Designs and reviews the desk's overall portfolio strategy, including when and how to hedge existing positions. Proposes strategy only and does not place orders."
     }
   };
 
