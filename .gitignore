@@ -1,0 +1,15 @@
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Build output (none expected; static site)
+dist/
+build/
+node_modules/
