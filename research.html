@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/CormorantGaramond-VF.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/data-layer.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -115,6 +116,7 @@
           <h2>Published editions</h2>
         </div>
         <div id="archive-view">
+          <div class="dl-archive-filters" id="archive-filters" role="group" aria-label="Filter editions by cadence"></div>
           <p class="unavailable" id="archive-status">No editions published. Reports are not posted until after the January 4, 2027 launch.</p>
           <div class="archive-list" id="archive-list"></div>
         </div>
@@ -152,6 +154,6 @@
     </div>
   </footer>
   <script src="js/site.js" defer></script>
-  <script src="js/archive.js" defer></script>
+  <script src="js/archive-filters.js" defer></script>
 </body>
 </html>

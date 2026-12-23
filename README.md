@@ -17,9 +17,9 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 
 | File | Page | Contents |
 |---|---|---|
-| `index.html` | Home | Identity statement, launch date, AI-and-founder opening, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
-| `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Summary figures show **Data unavailable**. Holdings read `data/holdings.json`. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
+| `index.html` | Home | Identity statement, launch date, AI-and-founder opening, holdings strip labeled Hypothetical paper model portfolio, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
+| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
+| `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with a human founder. The Desk section (`about.html#the-desk`) shows the Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. The Founder is not named. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
@@ -32,10 +32,12 @@ Every page carries the full standard disclaimer and the standalone legend in the
 ```
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
-  css/site.css
-  js/site.js  js/holdings.js  js/archive.js  js/desk.js
+  css/site.css  css/data-layer.css
+  js/site.js  js/data-layer.js  js/archive-filters.js  js/desk.js
+  js/holdings.js  js/archive.js
   data/holdings.json
   data/archive.json
+  data/performance.json   optional; not present until a verified series exists
   research/edition-template.html
   research/editions/     HTML editions, added after launch
   research/pdf/          matching PDFs, added after launch
@@ -47,9 +49,19 @@ site/
 
 Static HTML and CSS, with a small amount of self-hosted JavaScript. No build step, no third-party requests, no analytics, no forms. Motion respects `prefers-reduced-motion`.
 
+## Data layer
+
+Home and Performance load `css/data-layer.css` and `js/data-layer.js`. Research loads `css/data-layer.css` and `js/archive-filters.js`. The earlier `js/holdings.js` and `js/archive.js` files remain in the repository.
+
+- Home shows a holdings strip labeled **Hypothetical paper model portfolio**, read from `data/holdings.json`.
+- Performance reads `data/holdings.json` and, if present, optional `data/performance.json`. Charts are SVG drawn in the browser. The browser never calls a brokerage API.
+- `data/performance.json` is not in the repository. Until a verified series is supplied, the cumulative-return chart shows **Data unavailable**.
+- Holdings tickers may include symbols such as `BTC/USD` and option symbols such as `ETN270115P00320000`.
+- Research archive cadence filters keep the standing edition line.
+
 ## Holdings snapshot
 
-The Performance page reads `data/holdings.json`. The browser never calls a brokerage API, and the site contains no API credentials.
+The Performance page and the Home holdings strip read `data/holdings.json`. The browser never calls a brokerage API, and the site contains no API credentials.
 
 Schema:
 
@@ -77,7 +89,7 @@ To update holdings, replace `data/holdings.json` only. No site rebuild is requir
 
 ## Research archive
 
-`research.html` reads `data/archive.json` and lists editions. Each listed edition can be read inline on the Research page itself, and the matching PDF remains linked. The current index is empty. Reports are not posted until after January 4, 2027.
+`research.html` reads `data/archive.json` and lists editions. Cadence filters cover All, Weekly, Monthly, Quarterly, and Annual. Each listed edition can be read inline on the Research page itself, and the matching PDF remains linked. The standing edition line stays with each inline edition. The current index is empty. Reports are not posted until after January 4, 2027.
 
 To add an edition after launch, with Founder approval:
 
@@ -137,6 +149,7 @@ This draft is stored on `main` in the private GitHub repository `amyers498/ColdT
 - Keep the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) and the `noindex, nofollow` tag until the January 4, 2027 launch. Remove them only with Founder approval.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
+- Add `data/performance.json` only when a verified percentages-only series exists. Do not invent performance figures.
 - Add social links only after official accounts exist and are confirmed.
 - Post reports only after January 4, 2027, and only with Founder approval.
 - Founder approval is required before any live public change.

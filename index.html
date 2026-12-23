@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/CormorantGaramond-VF.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/data-layer.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -49,6 +50,20 @@
         </div>
       </div>
     </section>
+
+    <aside class="dl-strip" id="dl-strip" aria-label="Model portfolio snapshot">
+      <div class="wrap">
+        <div class="dl-strip-head">
+          <p class="kicker">Hypothetical paper model portfolio</p>
+          <p class="dl-strip-title">Holdings snapshot</p>
+          <p class="dl-strip-asof" id="dl-strip-asof"></p>
+        </div>
+        <ul class="dl-strip-items" id="dl-strip-items">
+          <li class="dl-strip-item"><span class="dl-strip-label">Model portfolio holdings</span><span class="dl-strip-value is-unavailable">Data unavailable</span></li>
+        </ul>
+        <a class="dl-strip-link" href="performance.html">Performance record</a>
+      </div>
+    </aside>
 
     <div class="tape" aria-hidden="true">
       <div class="wrap">
@@ -152,5 +167,6 @@
     </div>
   </footer>
   <script src="js/site.js" defer></script>
+  <script src="js/data-layer.js" defer></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/CormorantGaramond-VF.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/data-layer.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,15 +42,92 @@
       </div>
     </header>
 
-    <section class="section reveal">
+    <section class="dl-panel-section reveal" aria-labelledby="dl-panel-title">
+      <div class="wrap">
+        <div class="dl-panel-head">
+          <div>
+            <p class="kicker">Cumulative return · Hypothetical paper model · Percentages only</p>
+            <h2 class="dl-panel-title" id="dl-panel-title">Performance on the tape.</h2>
+            <p class="dl-panel-sub">Cumulative return of the hypothetical paper model portfolio, alongside a named benchmark.</p>
+            <p class="dl-panel-asof" id="dl-panel-asof"></p>
+          </div>
+          <div class="dl-periods" id="dl-periods" role="group" aria-label="Chart period"></div>
+        </div>
+        <div class="dl-readouts" id="dl-readouts"></div>
+        <div class="dl-chart-wrap">
+          <div class="dl-chart" id="dl-chart"></div>
+          <div class="dl-tip" id="dl-tip" hidden></div>
+        </div>
+        <div class="dl-chart-foot">
+          <ul class="dl-chart-legend" id="dl-chart-legend"></ul>
+          <p class="dl-panel-note" id="dl-panel-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="dl-alloc-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker">Status</p>
-          <h2>Pre-launch</h2>
+          <p class="kicker">Allocation · Hypothetical paper model portfolio</p>
+          <h2 id="dl-alloc-title">Composition, 0 to 100%.</h2>
+          <p>Weights are each holding&rsquo;s share of total model equity, from the latest holdings snapshot. Cash is not a holding; it is shown as the remainder, 100% minus the sum of holding weights, and is labeled as derived.</p>
         </div>
-        <div class="notice">
-          <p>No verified performance figures have been published. Figures appear only after launch, and only once they have been verified against the desk record. Where a figure is not verified, it is shown as &ldquo;Data unavailable.&rdquo;</p>
+        <div class="dl-toolbar">
+          <div class="dl-filters" id="dl-book-filters" role="group" aria-label="Filter by book"></div>
+          <div class="dl-meta">
+            <p class="dl-status" id="dl-alloc-status"></p>
+            <p class="dl-asof" id="dl-alloc-asof"></p>
+          </div>
         </div>
+        <div class="dl-alloc" id="dl-alloc">
+          <div class="dl-alloc-bar" id="dl-alloc-bar"></div>
+          <div class="dl-alloc-axis" id="dl-alloc-axis" aria-hidden="true"></div>
+          <p class="dl-alloc-detail" id="dl-alloc-detail" aria-live="polite"></p>
+          <ul class="dl-alloc-legend" id="dl-alloc-legend"></ul>
+          <div class="dl-book-totals" id="dl-book-totals"></div>
+        </div>
+        <p class="dl-note">Book totals are sums of the snapshot weights for each book. Weights are shown as absolute values. If the holding weights sum to more than 100%, the cash remainder is shown as &ldquo;Data unavailable.&rdquo;</p>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="dl-holdings-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Holdings · Hypothetical paper model portfolio</p>
+          <h2 id="dl-holdings-title">Model portfolio holdings</h2>
+          <p>Ticker, book, percent weight, and unrealized percent return since entry. Dollar amounts, balances, and share or coin counts are never shown. Expand a holding for details; opening a holding also selects it in the allocation bar.</p>
+        </div>
+        <div id="dl-holdings">
+          <div class="dl-toolbar">
+            <div class="dl-sort-wrap">
+              <span class="dl-sort-label" id="dl-sort-label">Sort by</span>
+              <div class="dl-sort" role="group" aria-labelledby="dl-sort-label">
+                <button type="button" class="dl-sort-btn" data-sort="weight" aria-pressed="true">Weight <span class="dl-sort-dir" aria-hidden="true"></span></button>
+                <button type="button" class="dl-sort-btn" data-sort="return" aria-pressed="false">Return <span class="dl-sort-dir" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div class="dl-meta">
+              <p class="dl-status" id="dl-holdings-status"></p>
+              <p class="dl-asof" id="dl-holdings-asof"></p>
+            </div>
+          </div>
+          <div class="dl-holding-head" aria-hidden="true">
+            <span>Holding</span><span>Weight · 0 to 100%</span><span>Return · around zero</span><span></span>
+          </div>
+          <div id="dl-holding-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="dl-compare-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Holdings return · Since entry</p>
+          <h2 id="dl-compare-title">Return by holding.</h2>
+          <p class="dl-status" id="dl-compare-status"></p>
+        </div>
+        <div class="dl-compare" id="dl-compare"></div>
+        <p class="dl-note">Each bar is the holding&rsquo;s unrealized percent return since entry, drawn from a true zero. The axis is symmetric around zero. Select a bar to highlight the holding in the allocation bar and list.</p>
       </div>
     </section>
 
@@ -60,40 +138,20 @@
           <h2>Reported figures</h2>
         </div>
         <div class="table-wrap">
-          <table>
+          <table id="dl-summary">
             <caption>Hypothetical paper model portfolio · percentages only</caption>
             <thead>
               <tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Value</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Reporting period</th><td>The dates covered by the reported figures.</td><td class="unavailable">Data unavailable</td></tr>
-              <tr><th scope="row">Model portfolio return</th><td>Change in the hypothetical paper model portfolio over the period, in percent.</td><td class="unavailable">Data unavailable</td></tr>
-              <tr><th scope="row">Benchmark return</th><td>Change in the named benchmark over the same period, in percent.</td><td class="unavailable">Data unavailable</td></tr>
-              <tr><th scope="row">Relative return</th><td>Model portfolio return less the named benchmark return, in percentage points.</td><td class="unavailable">Data unavailable</td></tr>
-              <tr><th scope="row">Model portfolio allocation</th><td>Weights by sleeve, as a percentage of the total model portfolio.</td><td class="unavailable">Data unavailable</td></tr>
-              <tr><th scope="row">Maximum drawdown</th><td>Largest peak-to-trough decline of the hypothetical paper model portfolio, in percent.</td><td class="unavailable">Data unavailable</td></tr>
+              <tr><th scope="row">Reporting period</th><td>The dates covered by the reported figures.</td><td class="unavailable" id="sum-period">Data unavailable</td></tr>
+              <tr><th scope="row">Model portfolio return</th><td>Change in the hypothetical paper model portfolio over the period, in percent.</td><td class="unavailable" id="sum-model">Data unavailable</td></tr>
+              <tr><th scope="row">Benchmark return</th><td>Change in the named benchmark over the same period, in percent.</td><td class="unavailable" id="sum-bench">Data unavailable</td></tr>
+              <tr><th scope="row">Relative return</th><td>Model portfolio return less the named benchmark return, in percentage points.</td><td class="unavailable" id="sum-rel">Data unavailable</td></tr>
+              <tr><th scope="row">Model portfolio allocation</th><td>Weights by book, plus derived cash, as a percentage of the total model portfolio, from the holdings snapshot.</td><td class="unavailable" id="sum-alloc">Data unavailable</td></tr>
+              <tr><th scope="row">Maximum drawdown</th><td>Largest peak-to-trough decline of the hypothetical paper model portfolio, in percent.</td><td class="unavailable" id="sum-dd">Data unavailable</td></tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section reveal">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Holdings · Hypothetical paper model portfolio</p>
-          <h2>Model portfolio holdings</h2>
-          <p>This view is the hypothetical paper model portfolio, labeled as such before launch. It shows ticker, book, percent weight, and percent return only. Dollar amounts, balances, and share or coin counts are never shown. The page reads a sanitized snapshot and does not call a brokerage API.</p>
-        </div>
-        <div id="holdings-view">
-          <div class="holdings-meta">
-            <p class="unavailable" id="holdings-status">Data unavailable</p>
-            <p class="holdings-asof" id="holdings-asof" hidden></p>
-          </div>
-          <div class="holdings-head" aria-hidden="true">
-            <span>Ticker</span><span>Book</span><span>Weight</span><span>Return</span><span></span>
-          </div>
-          <div id="holdings-list"></div>
         </div>
       </div>
     </section>
@@ -164,6 +222,6 @@
     </div>
   </footer>
   <script src="js/site.js" defer></script>
-  <script src="js/holdings.js" defer></script>
+  <script src="js/data-layer.js" defer></script>
 </body>
 </html>
