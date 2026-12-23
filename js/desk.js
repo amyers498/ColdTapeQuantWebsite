@@ -8,7 +8,7 @@
   var DESKS = {
     founder: {
       role: "Founder",
-      name: "The Founder",
+      name: "Adrian Myers",
       copy: "Sets the mandate, the risk limits, and the publishing standard, and reviews letters before they are published."
     },
     robert: {
