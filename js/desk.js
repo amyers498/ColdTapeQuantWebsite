@@ -69,7 +69,7 @@
     victor: {
       role: "Software Engineering, AI desk",
       name: "Victor",
-      copy: "Builds and maintains the website and the internal engineering and data systems."
+      copy: "Builds and maintains the website and the desk's engineering and data systems."
     },
     priya: {
       role: "Audience Growth, AI desk",
