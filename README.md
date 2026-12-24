@@ -122,7 +122,7 @@ The footer links to the live accounts on X (https://x.com/ColdTapeQuant, labeled
 
 ## Newsletter signup
 
-Home (`/#subscribe`) and Research (`/research#subscribe`) carry a native HTML form for Kit form `CTQ Research Letters — Website` (form ID `10377214`, UID `b3b403b755`). The form posts `email_address` to `https://app.kit.com/forms/10377214/subscriptions`. With JavaScript, `js/site.js` submits the same payload with `fetch` and `Accept: application/json`, then shows: `Check your inbox to confirm your subscription to Cold Tape Quantitative research letters.` Double opt-in confirmation is required. Without JavaScript, the browser posts the form to Kit directly.
+Home (`/#subscribe`) and Research (`/research#subscribe`) carry a native HTML form for Kit form `CTQ Research Letters — Website` (form ID `10377214`, UID `b3b403b755`). The form posts `email_address` to `https://app.kit.com/forms/10377214/subscriptions`. With JavaScript, `js/site.js` submits the same payload with `fetch` and `Accept: application/json`, then shows: `You're subscribed to Cold Tape Quantitative research letters.` Kit uses instant single opt-in, so no confirmation email is required. Without JavaScript, the browser posts the form to Kit directly.
 
 ## Brand
 

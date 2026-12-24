@@ -118,7 +118,7 @@
     });
   }
 
-  var SUBSCRIBE_SUCCESS = "Check your inbox to confirm your subscription to Cold Tape Quantitative research letters.";
+  var SUBSCRIBE_SUCCESS = "You're subscribed to Cold Tape Quantitative research letters.";
   var SUBSCRIBE_ERROR = "The subscription could not be completed. Please try again.";
 
   function setSubscribeStatus(form, message, kind) {
