@@ -1,4 +1,4 @@
-/* Research archive with cadence filters (prototype).
+/* Research archive with cadence filters.
    Reads data/archive.json (schema ctq-research-archive, version 1) only.
    An empty archive stays empty. No editions are invented. */
 (function () {

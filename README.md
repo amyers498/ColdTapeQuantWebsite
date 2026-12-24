@@ -18,7 +18,7 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | File | Page | Contents |
 |---|---|---|
 | `index.html` | Home | Identity statement, launch date, AI-and-founder opening naming Adrian Myers, holdings strip labeled Model portfolio, what CTQ publishes, principles (written down, checked afterward, reported in percent), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
+| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
 | `performance.html` | Performance | Model portfolio performance, reported in percent. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with its founder, Adrian Myers. The Desk section (`about.html#the-desk`) shows Adrian Myers as Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
@@ -118,7 +118,7 @@ To add an edition after launch, with Founder approval:
 
 ## Social accounts
 
-X, Instagram, and LinkedIn are named in the footer and remain inactive. The intended X handle is `@coldtapequant`; it is not an active link. Instagram and LinkedIn have no confirmed handles.
+The footer links to the live accounts on X (https://x.com/ColdTapeQuant, labeled @ColdTapeQuant) and LinkedIn (https://www.linkedin.com/company/cold-tape-quantitative/, labeled Cold Tape Quantitative). Instagram is not active and is not listed.
 
 ## Brand
 
@@ -158,6 +158,6 @@ This repository is the public static site for Cold Tape Quantitative at `coldtap
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
 - Add `data/performance.json` only when a verified percentages-only series exists. Do not invent performance figures.
-- Add social links only after official accounts exist and are confirmed.
+- List only live, confirmed social accounts in the footer.
 - Post reports only after January 4, 2027, and only with Founder approval.
 - Founder approval is required before any live public change.

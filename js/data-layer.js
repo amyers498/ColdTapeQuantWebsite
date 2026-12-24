@@ -502,7 +502,7 @@
         legend.appendChild(li);
       });
       note.textContent = (perf.methodology ? perf.methodology + " " : "") +
-        "The chart shows cumulative percent change from the first date of the selected period. Hypothetical simulated model portfolio.";
+        "The chart shows cumulative percent change from the first date of the selected period. Hypothetical simulated model portfolio, run alongside real-money trading.";
     }
 
     onChange(render);
