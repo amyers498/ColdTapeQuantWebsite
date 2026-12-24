@@ -1,0 +1,138 @@
+/* Cold Tape Quantitative — seasonal theme
+   Toggle: set the body class to season-christmas, season-newyear, or remove it.
+   Palette stays Heritage Institutional Serif: navy #0C1B33 · bronze #9A7B4F · cream #FAF8F3.
+   Pine is used only as a hairline accent. Motion honors prefers-reduced-motion. */
+
+:root {
+  --season-pine: #3D5346;
+  --season-gold: #C4A87C;
+}
+
+.ribbon-season { display: none; }
+
+/* ---------- Christmas ---------- */
+body.season-christmas .ribbon-default { display: none; }
+body.season-christmas .ribbon-season { display: inline; }
+
+body.season-christmas .draft-ribbon {
+  letter-spacing: .12em;
+  line-height: 1.45;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  box-shadow: inset 0 -1px 0 var(--season-gold), inset 0 -2px 0 rgba(61, 83, 70, .7);
+}
+
+body.season-christmas .site-header {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--bronze);
+  box-shadow: 0 2px 0 rgba(61, 83, 70, .55);
+}
+
+body.season-christmas .site-header::before,
+body.season-christmas .hero::before,
+body.season-christmas .page-head::before {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  font-family: var(--serif);
+  line-height: 1;
+  color: var(--bronze);
+}
+
+body.season-christmas .site-header .wrap,
+body.season-christmas .hero .wrap,
+body.season-christmas .page-head .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Delicate winter stars in unused header/hero space */
+body.season-christmas .site-header::before {
+  content: "✦";
+  top: 10px;
+  right: clamp(16px, 3vw, 36px);
+  font-size: .78rem;
+  opacity: .7;
+}
+
+body.season-christmas .hero,
+body.season-christmas .page-head {
+  position: relative;
+  overflow: hidden;
+}
+
+body.season-christmas .hero::before,
+body.season-christmas .page-head::before {
+  content: "✧";
+  top: 22px;
+  left: clamp(18px, 4vw, 48px);
+  font-size: .85rem;
+  opacity: .55;
+}
+
+body.season-christmas .hero::after,
+body.season-christmas .page-head::after {
+  content: "✦  ·  ✧";
+  position: absolute;
+  top: 20px;
+  right: clamp(20px, 6vw, 72px);
+  font-size: .72rem;
+  letter-spacing: .28em;
+  line-height: 1;
+  color: var(--bronze);
+  opacity: .58;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.season-christmas .site-header::before,
+  body.season-christmas .hero::before,
+  body.season-christmas .page-head::before,
+  body.season-christmas .hero::after,
+  body.season-christmas .page-head::after {
+    animation: season-star-twinkle 7s ease-in-out infinite;
+  }
+}
+
+@keyframes season-star-twinkle {
+  0%, 100% { opacity: .42; }
+  50% { opacity: .72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.season-christmas .site-header::before,
+  body.season-christmas .hero::before,
+  body.season-christmas .page-head::before,
+  body.season-christmas .hero::after,
+  body.season-christmas .page-head::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body.season-christmas .draft-ribbon {
+    letter-spacing: .06em;
+    font-size: .66rem;
+  }
+  body.season-christmas .ribbon-season {
+    display: inline-block;
+    max-width: 34em;
+  }
+  body.season-christmas .hero::after,
+  body.season-christmas .page-head::after {
+    top: 12px;
+    right: 16px;
+  }
+}
+
+@media print {
+  body.season-christmas .site-header::before,
+  body.season-christmas .hero::before,
+  body.season-christmas .page-head::before,
+  body.season-christmas .hero::after,
+  body.season-christmas .page-head::after {
+    display: none;
+  }
+}

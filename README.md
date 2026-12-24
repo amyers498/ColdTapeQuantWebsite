@@ -25,7 +25,7 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
 | `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. |
 
-Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon reading `PRE-LAUNCH · Officially launching January 4, 2027`.
+Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon. The default ribbon reads `PRE-LAUNCH · Officially launching January 4, 2027`. With `body.season-christmas`, it reads `Merry Christmas from Cold Tape Quantitative · PRE-LAUNCH · Officially launching January 4, 2027`.
 
 ## Structure
 
@@ -33,7 +33,7 @@ Every page carries the full standard disclaimer and the standalone legend in the
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
   CNAME
-  css/site.css  css/data-layer.css
+  css/site.css  css/data-layer.css  css/season.css
   js/site.js  js/data-layer.js  js/archive-filters.js  js/desk.js
   js/holdings.js  js/archive.js
   data/holdings.json
@@ -149,6 +149,7 @@ This repository is the public static site for Cold Tape Quantitative at `coldtap
 ## Before official launch (checklist)
 
 - Keep the pre-launch ribbon (`.draft-ribbon` block in each page) until the January 4, 2027 launch. Remove it only with Founder approval.
+- Seasonal theme: each page currently uses `body.season-christmas` and `css/season.css`. Change or remove that body class on every page to swap or turn the theme off.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
 - Add `data/performance.json` only when a verified percentages-only series exists. Do not invent performance figures.
