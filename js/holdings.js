@@ -172,7 +172,7 @@
       return;
     }
 
-    setStatus("Hypothetical paper model portfolio. Percentages only.");
+    setStatus("Model portfolio.");
     root.classList.add("has-holdings");
     if (!listEl) return;
     var frag = document.createDocumentFragment();

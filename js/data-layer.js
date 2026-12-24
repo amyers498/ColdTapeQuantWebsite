@@ -430,7 +430,7 @@
         lb.appendChild(document.createTextNode(perf.benchmark));
         legend.appendChild(lb);
       }
-      note.textContent = "Cumulative percent change from the first date of the selected period. Hypothetical paper model portfolio, percentages only.";
+      note.textContent = "Cumulative percent change from the first date of the selected period. Model portfolio, reported in percent.";
     }
 
     onChange(render);

@@ -372,6 +372,22 @@ tbody th { font-weight: 600; width: 26%; }
   padding-top: 16px;
 }
 .desk-steps { margin-bottom: 0; }
+.compliance-legend,
+.data-disclosure {
+  font-family: var(--sans);
+  font-size: .8rem;
+  letter-spacing: .02em;
+  color: var(--muted);
+  margin: 16px 0 0;
+}
+.data-disclosure { margin: 0 0 14px; }
+.dl-strip .data-disclosure,
+.dl-strip .compliance-legend,
+.dl-panel-section .data-disclosure,
+.dl-panel-section .compliance-legend {
+  color: var(--muted-on-navy);
+  grid-column: 1 / -1;
+}
 .edition-standing {
   font-family: var(--sans);
   font-size: .92rem;

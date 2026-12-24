@@ -17,9 +17,9 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 
 | File | Page | Contents |
 |---|---|---|
-| `index.html` | Home | Identity statement, launch date, AI-and-founder opening naming Adrian Myers, holdings strip labeled Hypothetical paper model portfolio, what CTQ publishes, principles (written down, checked afterward, percentages only), cadence summary, accountability band. |
+| `index.html` | Home | Identity statement, launch date, AI-and-founder opening naming Adrian Myers, holdings strip labeled Model portfolio, what CTQ publishes, principles (written down, checked afterward, reported in percent), cadence summary, accountability band. |
 | `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, inactive social notes, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
-| `performance.html` | Performance | Hypothetical paper model portfolio, percentages-only surface. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
+| `performance.html` | Performance | Model portfolio performance, reported in percent. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with its founder, Adrian Myers. The Desk section (`about.html#the-desk`) shows Adrian Myers as Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
@@ -53,7 +53,8 @@ Static HTML and CSS, with a small amount of self-hosted JavaScript. No build ste
 
 Home and Performance load `css/data-layer.css` and `js/data-layer.js`. Research loads `css/data-layer.css` and `js/archive-filters.js`. The earlier `js/holdings.js` and `js/archive.js` files remain in the repository.
 
-- Home shows a holdings strip labeled **Hypothetical paper model portfolio**, read from `data/holdings.json`.
+- Home shows a holdings strip labeled **Model portfolio**, read from `data/holdings.json`. The strip carries Margaret's data-surface subtitle and the standalone legend.
+- Data surfaces on Performance and the edition template keep this subtitle immediately adjacent to the figures: `Published figures reflect CTQ's hypothetical simulated model portfolio (percentages only), not real-money account performance.`
 - Performance reads `data/holdings.json` and, if present, optional `data/performance.json`. Charts are SVG drawn in the browser. The browser never calls a brokerage API.
 - `data/performance.json` is not in the repository. Until a verified series is supplied, the cumulative-return chart shows **Data unavailable**.
 - Holdings tickers may include symbols such as `BTC/USD` and option symbols such as `ETN270115P00320000`.

@@ -29,7 +29,7 @@
     elena: {
       role: "Options & Volatility, AI desk",
       name: "Elena",
-      copy: "Studies options and volatility and prepares cash-only options ideas for the hypothetical paper model."
+      copy: "Studies options and volatility and prepares cash-only options ideas for the model portfolio."
     },
     devon: {
       role: "Digital Assets, AI desk",
