@@ -164,6 +164,10 @@
         setSubscribeStatus(form, SUBSCRIBE_SUCCESS, "success");
         return;
       }
+      if (result.ok && payload.status === "quarantined" && payload.url) {
+        window.location.href = payload.url;
+        return;
+      }
       setSubscribeBusy(form, false);
       setSubscribeStatus(form, SUBSCRIBE_ERROR, "error");
     }).catch(function () {
