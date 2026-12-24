@@ -1,7 +1,7 @@
-# Cold Tape Quantitative — website (pre-launch draft)
+# Cold Tape Quantitative — website
 
-Status: **Draft for Founder review. Not for publication.** This draft is stored in the private GitHub repository `amyers498/ColdTapeQuantWebsite`. It has not been deployed or published publicly.
-Public launch: Monday, January 4, 2027. Reports are not posted until after launch.
+Public static site repository for Cold Tape Quantitative (`coldtapequant.com`).
+Official launch: Monday, January 4, 2027. Reports are not posted until after launch.
 
 ## Preview locally
 
@@ -25,13 +25,14 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | `404.html` | Not found | Simple not-found page using the same header and footer. |
 | `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. |
 
-Every page carries the full standard disclaimer and the standalone legend in the footer, a "Pre-launch draft" ribbon, and `<meta name="robots" content="noindex, nofollow">`.
+Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon reading `PRE-LAUNCH · Officially launching January 4, 2027`.
 
 ## Structure
 
 ```
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
+  CNAME
   css/site.css  css/data-layer.css
   js/site.js  js/data-layer.js  js/archive-filters.js  js/desk.js
   js/holdings.js  js/archive.js
@@ -94,7 +95,7 @@ To update holdings, replace `data/holdings.json` only. No site rebuild is requir
 
 To add an edition after launch, with Founder approval:
 
-1. Copy `research/edition-template.html` to `research/editions/<id>.html`. Fill the placeholders. Keep the required disclaimer, standalone legend, percentages-only rule, standing AI-and-Founder line, pre-launch strip, and `noindex` tag until launch. The Research archive also inserts that standing line with each inline edition.
+1. Copy `research/edition-template.html` to `research/editions/<id>.html`. Fill the placeholders. Keep the required disclaimer, standalone legend, percentages-only rule, standing AI-and-Founder line, and pre-launch strip until launch. The Research archive also inserts that standing line with each inline edition.
 2. Place the matching PDF at `research/pdf/<id>.pdf`.
 3. Add an entry to `data/archive.json`:
 
@@ -138,16 +139,16 @@ X, Instagram, and LinkedIn are named in the footer and remain inactive. The inte
 
 ## Domains
 
-- Canonical domain: **coldtapequant.com** (set in each page's `<link rel="canonical">`).
-- Planned: **coldtapequantitative.com** will be bought later and will **redirect to coldtapequant.com**. This is documented only. No DNS, redirect, or hosting has been configured.
+- Canonical domain: **coldtapequant.com** (set in each page's `<link rel="canonical">` and in the repository-root `CNAME` file for GitHub Pages).
+- Planned: **coldtapequantitative.com** will be bought later and will **redirect to coldtapequant.com**. This is documented only. No DNS or redirect has been configured for that planned domain.
 
 ## Repository readiness
 
-This draft is stored on `main` in the private GitHub repository `amyers498/ColdTapeQuantWebsite`. It contains no secrets and no `.env`. The repository is private, GitHub Pages is off, and the site has not been deployed or published publicly.
+This repository is the public static site for Cold Tape Quantitative at `coldtapequant.com`. It contains no secrets and no `.env`. GitHub Pages custom-domain hosting uses the root `CNAME` file.
 
-## Before public launch (checklist)
+## Before official launch (checklist)
 
-- Keep the "Pre-launch draft" ribbon (`.draft-ribbon` block in each page) and the `noindex, nofollow` tag until the January 4, 2027 launch. Remove them only with Founder approval.
+- Keep the pre-launch ribbon (`.draft-ribbon` block in each page) until the January 4, 2027 launch. Remove it only with Founder approval.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
 - Add `data/performance.json` only when a verified percentages-only series exists. Do not invent performance figures.
