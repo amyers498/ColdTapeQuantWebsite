@@ -17,8 +17,8 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 
 | File | Page | Contents |
 |---|---|---|
-| `index.html` | Home | Identity statement, launch date, AI-and-founder opening naming Adrian Myers, holdings strip labeled Model portfolio, what CTQ publishes, principles (written down, checked afterward, reported in percent), cadence summary, accountability band. |
-| `research.html` | Research & Publications | Pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
+| `index.html` | Home | Identity statement, launch date, AI-and-founder opening naming Adrian Myers, holdings strip labeled Model portfolio, what CTQ publishes, principles (written down, checked afterward, reported in percent), cadence summary, accountability band, and a newsletter signup (`#subscribe`) for the research letters. |
+| `research.html` | Research & Publications | Newsletter signup (`#subscribe`) near the top, pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
 | `performance.html` | Performance | Model portfolio performance, reported in percent. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with its founder, Adrian Myers. The Desk section (`about.html#the-desk`) shows Adrian Myers as Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
@@ -52,7 +52,7 @@ site/
   .gitignore
 ```
 
-Static HTML and CSS, with a small amount of self-hosted JavaScript. No build step, no third-party requests, no analytics, no forms. Motion respects `prefers-reduced-motion`.
+Static HTML and CSS, with a small amount of self-hosted JavaScript. No build step and no analytics. Home and Research include a native newsletter signup that posts to Kit form `10377214`. The footer Subscribe link points to `/research#subscribe`, or to `#subscribe` on pages that already carry the form. Motion respects `prefers-reduced-motion`.
 
 ## Data layer
 
@@ -118,7 +118,11 @@ To add an edition after launch, with Founder approval:
 
 ## Social accounts
 
-The footer links to the live accounts on X (https://x.com/ColdTapeQuant, labeled @ColdTapeQuant) and LinkedIn (https://www.linkedin.com/company/cold-tape-quantitative/, labeled Cold Tape Quantitative). Instagram is not active and is not listed.
+The footer links to the live accounts on X (https://x.com/ColdTapeQuant, labeled @ColdTapeQuant) and LinkedIn (https://www.linkedin.com/company/cold-tape-quantitative/, labeled Cold Tape Quantitative), and includes a Subscribe link for the research letters. Instagram is not active and is not listed.
+
+## Newsletter signup
+
+Home (`/#subscribe`) and Research (`/research#subscribe`) carry a native HTML form for Kit form `CTQ Research Letters — Website` (form ID `10377214`, UID `b3b403b755`). The form posts `email_address` to `https://app.kit.com/forms/10377214/subscriptions`. With JavaScript, `js/site.js` submits the same payload with `fetch` and `Accept: application/json`, then shows: `Check your inbox to confirm your subscription to Cold Tape Quantitative research letters.` Double opt-in confirmation is required. Without JavaScript, the browser posts the form to Kit directly.
 
 ## Brand
 
