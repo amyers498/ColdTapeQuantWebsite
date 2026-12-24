@@ -107,19 +107,29 @@
     return out;
   }
 
-  /* ---------- performance series contract ---------- */
-  var PERF_TOP = ["schema", "version", "status", "as_of", "as_of_label", "model", "benchmark", "period", "summary", "series"];
-  var PERF_SUMMARY = ["model_return_pct", "benchmark_return_pct", "relative_return_pp", "max_drawdown_pct"];
-  var PERF_POINT = ["date", "model_cumulative_pct", "benchmark_cumulative_pct"];
+  /* ---------- performance series contract ----------
+     v1 with two total-return benchmarks:
+       benchmark            "SPY (Total Return)"        -> benchmark_cumulative_pct
+       benchmark_secondary  "S&P 500 (Total Return)"    -> benchmark_secondary_cumulative_pct
+     return_basis must be "total_return"; methodology is the published basis note. */
+  var PERF_TOP = ["schema", "version", "status", "as_of", "as_of_label", "model", "benchmark",
+    "benchmark_secondary", "return_basis", "methodology", "period", "summary", "series"];
+  var PERF_SUMMARY = ["model_return_pct", "benchmark_return_pct", "relative_return_pp",
+    "benchmark_secondary_return_pct", "relative_secondary_return_pp", "max_drawdown_pct"];
+  var PERF_POINT = ["date", "model_cumulative_pct", "benchmark_cumulative_pct", "benchmark_secondary_cumulative_pct"];
   var PERF_PERIOD = ["start", "end"];
+  var BENCH_NAME = "SPY (Total Return)";
+  var BENCH2_NAME = "S&P 500 (Total Return)";
 
   function readPerformance(data) {
-    var out = { state: "unavailable", label: "", benchmark: null, period: null, summary: null, series: [] };
+    var out = { state: "unavailable", label: "", benchmark: null, benchmark2: null, methodology: "",
+      period: null, summary: null, series: [] };
     if (!isObj(data) || !onlyKeys(data, PERF_TOP)) return out;
     if (data.schema !== "ctq-public-performance" || data.version !== 1) return out;
     if (data.status !== "available" && data.status !== "unavailable") return out;
     if (data.model !== "Hypothetical paper model portfolio") return out;
     out.label = typeof data.as_of_label === "string" ? data.as_of_label.trim() : "";
+    out.methodology = typeof data.methodology === "string" ? data.methodology.trim() : "";
     if (data.summary != null) {
       if (!isObj(data.summary) || !onlyKeys(data.summary, PERF_SUMMARY)) return out;
       for (var k = 0; k < PERF_SUMMARY.length; k++) {
@@ -128,9 +138,9 @@
       }
     }
     if (data.status !== "available") return out;
+    if (data.benchmark !== BENCH_NAME || data.benchmark_secondary !== BENCH2_NAME) return out;
+    if (data.return_basis !== "total_return") return out;
     if (!Array.isArray(data.series) || data.series.length < 2) return out;
-    var benchName = typeof data.benchmark === "string" && data.benchmark.trim() ? data.benchmark.trim() : null;
-    if (data.benchmark != null && !benchName) return out;
     var pts = [];
     var prev = null;
     for (var i = 0; i < data.series.length; i++) {
@@ -138,24 +148,24 @@
       if (!isObj(p) || !onlyKeys(p, PERF_POINT)) return out;
       var d = parseDate(p.date);
       if (!d || !isNum(p.model_cumulative_pct)) return out;
+      if (!isNum(p.benchmark_cumulative_pct) || !isNum(p.benchmark_secondary_cumulative_pct)) return out;
       if (prev && d <= prev) return out;
       prev = d;
-      var b = p.benchmark_cumulative_pct;
-      if (benchName) { if (!isNum(b)) return out; } else if (b != null) return out;
-      pts.push({ date: d, key: p.date, model: p.model_cumulative_pct, bench: benchName ? b : null });
+      pts.push({ date: d, key: p.date, model: p.model_cumulative_pct,
+        bench: p.benchmark_cumulative_pct, bench2: p.benchmark_secondary_cumulative_pct });
     }
-    if (Math.abs(pts[0].model) > 1e-9) return out;
-    if (benchName && Math.abs(pts[0].bench) > 1e-9) return out;
+    if (Math.abs(pts[0].model) > 1e-9 || Math.abs(pts[0].bench) > 1e-9 || Math.abs(pts[0].bench2) > 1e-9) return out;
     var period = null;
     if (data.period != null) {
       if (!isObj(data.period) || !onlyKeys(data.period, PERF_PERIOD)) return out;
-      var s = parseDate(data.period.start), e = parseDate(data.period.end);
-      if (!s || !e || s > e) return out;
-      period = { start: s, end: e };
+      var s0 = parseDate(data.period.start), e0 = parseDate(data.period.end);
+      if (!s0 || !e0 || s0 > e0) return out;
+      period = { start: s0, end: e0 };
     }
     if (data.summary && data.summary.max_drawdown_pct != null && data.summary.max_drawdown_pct > 0) return out;
     out.state = "available";
-    out.benchmark = benchName;
+    out.benchmark = BENCH_NAME;
+    out.benchmark2 = BENCH2_NAME;
     out.period = period;
     out.summary = data.summary || null;
     out.series = pts;
@@ -234,12 +244,14 @@
        r' = ((1 + r/100) / (1 + r0/100) - 1) * 100 */
     function rebase(slice) {
       var m0 = 1 + slice[0].model / 100;
-      var b0 = slice[0].bench != null ? 1 + slice[0].bench / 100 : null;
+      var b0 = 1 + slice[0].bench / 100;
+      var c0 = 1 + slice[0].bench2 / 100;
       return slice.map(function (p) {
         return {
           date: p.date,
           model: ((1 + p.model / 100) / m0 - 1) * 100,
-          bench: b0 != null && p.bench != null ? ((1 + p.bench / 100) / b0 - 1) * 100 : null
+          bench: ((1 + p.bench / 100) / b0 - 1) * 100,
+          bench2: ((1 + p.bench2 / 100) / c0 - 1) * 100
         };
       });
     }
@@ -252,6 +264,12 @@
       if (sub) d.appendChild(el("p", "dl-readout-sub", sub));
       return d;
     }
+
+    function fmtPP(v) {
+      var r = Math.round(v * 100) / 100;
+      return (r === 0 ? "0.00" : (r > 0 ? "+" : "\u2212") + fmt(Math.abs(r), 2)) + " pp";
+    }
+
 
     function frame(w, h) {
       var s = svg("svg", { viewBox: "0 0 " + w + " " + h, width: w, height: h, role: "img", "aria-hidden": "false" });
@@ -291,16 +309,66 @@
       chart.replaceChildren(s);
     }
 
+    /* Date ticks: one label per distinct data point, never more labels than points.
+       The old fixed 3/5 tick loop repeated the same date whenever the series was short,
+       which printed "Dec 22" and "Dec 23" on top of themselves.
+       Label positions are computed arithmetically (no DOM measurement, so the result does
+       not depend on reveal animations or font loading). Interior labels that would come
+       within 18px of a neighbour or an end label are dropped. */
+    function textWidth(str, narrow) {
+      /* Conservative estimate for the 12px sans tick font, tabular digits. */
+      return str.length * (narrow ? 6.9 : 6.9) + 2;
+    }
+
+    function dateTicks(s, pts, X, w, h, narrow, plotRight) {
+      var n = pts.length;
+      var want = Math.min(n, narrow ? 3 : w < 900 ? 4 : 6);
+      var idx = [];
+      for (var i = 0; i < want; i++) {
+        var j = Math.round((n - 1) * i / Math.max(1, want - 1));
+        if (idx.indexOf(j) === -1) idx.push(j);
+      }
+      if (idx.indexOf(n - 1) === -1) idx.push(n - 1);
+      var yearSpan = pts[0].date.getUTCFullYear() !== pts[n - 1].date.getUTCFullYear();
+      function label(j) {
+        var d = pts[j].date;
+        return shortDate(d) + (yearSpan ? " '" + String(d.getUTCFullYear()).slice(2) : "");
+      }
+      var gap = 18;
+      var items = [];
+      idx.forEach(function (j, q) {
+        var anchor = idx.length === 1 ? "middle" : q === 0 ? "start" : q === idx.length - 1 ? "end" : "middle";
+        var x = X(pts[j].date);
+        var tw = textWidth(label(j), narrow);
+        var l = anchor === "start" ? x : anchor === "end" ? x - tw : x - tw / 2;
+        items.push({ j: j, anchor: anchor, x: x, text: label(j), l: l, r: l + tw, end: q === 0 || q === idx.length - 1 });
+      });
+      var keep = [];
+      var first = items[0], last = items[items.length - 1];
+      if (items.length === 1) keep.push(first);
+      else if (first.r + gap <= last.l) { keep.push(first); keep.push(last); }
+      else keep.push(last); /* cannot fit both end dates: show the latest */
+      items.forEach(function (it) {
+        if (it.end) return;
+        var ok = keep.every(function (o) { return it.l >= o.r + gap || it.r <= o.l - gap; });
+        if (ok) keep.push(it);
+      });
+      keep.forEach(function (it) {
+        var t = svg("text", { x: it.x.toFixed(2), y: h - 16, "text-anchor": it.anchor, class: "dl-tick dl-tick-x" });
+        t.textContent = it.text;
+        s.appendChild(t);
+      });
+    }
+
     function renderSeries(w, h, perf) {
       var narrow = w < 560;
-      var m = { l: narrow ? 48 : 66, r: narrow ? 14 : 30, t: 22, b: 42 };
+      var m = { l: narrow ? 52 : 70, r: narrow ? 16 : 30, t: 24, b: 46 };
       var pts = rebase(periodSlice(perf.series, state.period));
-      var hasBench = !!perf.benchmark;
       var vals = [0];
-      pts.forEach(function (p) { vals.push(p.model); if (p.bench != null) vals.push(p.bench); });
+      pts.forEach(function (p) { vals.push(p.model, p.bench, p.bench2); });
       var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
       if (hi - lo < 1e-9) { hi += 1; lo -= 1; }
-      var pad = (hi - lo) * 0.08;
+      var pad = (hi - lo) * 0.10;
       var step = niceStep(hi - lo + 2 * pad, narrow ? 4 : 5);
       var yMin = Math.floor((lo - pad) / step) * step;
       var yMax = Math.ceil((hi + pad) / step) * step;
@@ -311,27 +379,34 @@
 
       var s = frame(w, h);
       s.setAttribute("role", "img");
-      for (var v = yMin; v <= yMax + 1e-9; v += step) {
+      var nSteps = Math.round((yMax - yMin) / step);
+      /* Thin y ticks if rows would sit closer than ~26px (labels need clear space). */
+      var stride = Math.max(1, Math.ceil(26 / (ph / Math.max(1, nSteps))));
+      for (var k = 0; k <= nSteps; k++) {
+        var v = yMin + k * step;
+        if (Math.abs(v) < step * 1e-6) v = 0;
         var y = Y(v);
-        s.appendChild(svg("line", { x1: m.l, x2: m.l + pw, y1: y, y2: y, class: Math.abs(v) < 1e-9 ? "dl-zero" : "dl-grid" }));
-        var lab = svg("text", { x: m.l - 10, y: y + 4, "text-anchor": "end", class: "dl-tick" });
+        s.appendChild(svg("line", { x1: m.l, x2: m.l + pw, y1: y, y2: y, class: v === 0 ? "dl-zero" : "dl-grid" }));
+        if (k % stride !== 0 && v !== 0) continue;
+        var lab = svg("text", { x: m.l - 12, y: (y + 4).toFixed(2), "text-anchor": "end", class: "dl-tick dl-tick-y" });
         lab.textContent = fmtAxis(v, step);
         s.appendChild(lab);
       }
-      var nTicks = narrow ? 3 : 5;
-      for (var i = 0; i < nTicks; i++) {
-        var idx = Math.round((pts.length - 1) * i / (nTicks - 1));
-        var tx = svg("text", { x: X(pts[idx].date), y: h - 14, "text-anchor": i === 0 ? "start" : i === nTicks - 1 ? "end" : "middle", class: "dl-tick" });
-        tx.textContent = shortDate(pts[idx].date);
-        s.appendChild(tx);
-      }
+      dateTicks(s, pts, X, w, h, narrow, m.l + pw);
+
       function path(key) {
         return pts.map(function (p, j) { return (j ? "L" : "M") + X(p.date).toFixed(2) + " " + Y(p[key]).toFixed(2); }).join(" ");
       }
-      if (hasBench) s.appendChild(svg("path", { d: path("bench"), class: "dl-line-bench" }));
+      /* Draw order: S&P 500 (dashed) first, SPY (solid) above it, model on top, so that
+         when SPY and the S&P 500 track within basis points the dashes stay visible
+         between the solid segments and neither line hides the model. */
+      s.appendChild(svg("path", { d: path("bench2"), class: "dl-line-bench2" }));
+      s.appendChild(svg("path", { d: path("bench"), class: "dl-line-bench" }));
       s.appendChild(svg("path", { d: path("model"), class: "dl-line-model" }));
       var last = pts[pts.length - 1];
-      s.appendChild(svg("circle", { cx: X(last.date), cy: Y(last.model), r: 4, class: "dl-dot-model" }));
+      s.appendChild(svg("circle", { cx: X(last.date), cy: Y(last.bench2), r: 3, class: "dl-dot-bench2" }));
+      s.appendChild(svg("circle", { cx: X(last.date), cy: Y(last.bench), r: 3, class: "dl-dot-bench" }));
+      s.appendChild(svg("circle", { cx: X(last.date), cy: Y(last.model), r: 4.5, class: "dl-dot-model" }));
 
       /* Hover / keyboard crosshair */
       var cross = svg("line", { y1: m.t, y2: m.t + ph, class: "dl-cross" });
@@ -352,7 +427,8 @@
         tip.replaceChildren();
         tip.appendChild(el("p", "dl-tip-date", longDate(p.date)));
         tip.appendChild(el("p", "dl-tip-row", "Model portfolio " + fmtReturn(p.model)));
-        if (hasBench) tip.appendChild(el("p", "dl-tip-row", perf.benchmark + " " + fmtReturn(p.bench)));
+        tip.appendChild(el("p", "dl-tip-row", perf.benchmark + " " + fmtReturn(p.bench)));
+        tip.appendChild(el("p", "dl-tip-row", perf.benchmark2 + " " + fmtReturn(p.bench2)));
         tip.hidden = false;
         var box = chart.getBoundingClientRect();
         var px = (x / w) * box.width;
@@ -377,10 +453,12 @@
         if (ev.key === "End") { showAt(pts.length - 1); ev.preventDefault(); }
         if (ev.key === "Escape") hide();
       });
-      var desc = "Cumulative return, " + longDate(pts[0].date) + " to " + longDate(last.date) + ". Model portfolio " + fmtReturn(last.model) + (hasBench ? ". " + perf.benchmark + " " + fmtReturn(last.bench) : "") + ".";
+      var desc = "Cumulative total return, " + longDate(pts[0].date) + " to " + longDate(last.date) +
+        ". Model portfolio " + fmtReturn(last.model) + ". " + perf.benchmark + " " + fmtReturn(last.bench) +
+        ". " + perf.benchmark2 + " " + fmtReturn(last.bench2) + ".";
       s.setAttribute("aria-label", desc);
       chart.replaceChildren(s);
-      return { pts: pts, hasBench: hasBench };
+      return { pts: pts };
     }
 
     function render() {
@@ -395,8 +473,8 @@
         renderEmpty(w, h);
         asof.textContent = perf && perf.label ? "Series as of " + perf.label : "No verified series published";
         readouts.appendChild(readout("Model portfolio return", null));
-        readouts.appendChild(readout("Benchmark return", null, "No benchmark named"));
-        readouts.appendChild(readout("Relative return", null));
+        readouts.appendChild(readout(BENCH_NAME, null));
+        readouts.appendChild(readout(BENCH2_NAME, null));
         readouts.appendChild(readout("Maximum drawdown", null));
         note.textContent = "The cumulative-return chart is drawn only from a verified performance series. None has been published, so no curve is shown. Period controls stay inactive until a verified series exists.";
         return;
@@ -409,28 +487,22 @@
       var sm = perf.summary || {};
       var full = state.period === "ALL";
       var modelEnd = full && isNum(sm.model_return_pct) ? sm.model_return_pct : last.model;
-      readouts.appendChild(readout("Model portfolio return", fmtReturn(modelEnd)));
-      if (res.hasBench) {
-        var benchEnd = full && isNum(sm.benchmark_return_pct) ? sm.benchmark_return_pct : last.bench;
-        readouts.appendChild(readout("Benchmark return", fmtReturn(benchEnd), perf.benchmark));
-        var rel = full && isNum(sm.relative_return_pp) ? sm.relative_return_pp : modelEnd - benchEnd;
-        readouts.appendChild(readout("Relative return", (Math.round(rel * 100) / 100 === 0 ? "0.00" : (rel > 0 ? "+" : "\u2212") + fmt(Math.abs(rel), 2)) + " pp"));
-      } else {
-        readouts.appendChild(readout("Benchmark return", null, "No benchmark named"));
-        readouts.appendChild(readout("Relative return", null));
-      }
+      readouts.appendChild(readout("Model portfolio return", fmtReturn(modelEnd), "Total return"));
+      var benchEnd = full && isNum(sm.benchmark_return_pct) ? sm.benchmark_return_pct : last.bench;
+      var rel = full && isNum(sm.relative_return_pp) ? sm.relative_return_pp : modelEnd - benchEnd;
+      readouts.appendChild(readout(perf.benchmark, fmtReturn(benchEnd), "Model vs SPY " + fmtPP(rel)));
+      var bench2End = full && isNum(sm.benchmark_secondary_return_pct) ? sm.benchmark_secondary_return_pct : last.bench2;
+      var rel2 = full && isNum(sm.relative_secondary_return_pp) ? sm.relative_secondary_return_pp : modelEnd - bench2End;
+      readouts.appendChild(readout(perf.benchmark2, fmtReturn(bench2End), "Model vs S&P 500 " + fmtPP(rel2)));
       readouts.appendChild(readout("Maximum drawdown", full && isNum(sm.max_drawdown_pct) ? fmtReturn(sm.max_drawdown_pct) : null, full ? "" : "Reported for the full period only"));
-      var li = el("li", "dl-legend-item");
-      li.appendChild(el("span", "dl-swatch dl-swatch-model"));
-      li.appendChild(document.createTextNode("Model portfolio"));
-      legend.appendChild(li);
-      if (res.hasBench) {
-        var lb = el("li", "dl-legend-item");
-        lb.appendChild(el("span", "dl-swatch dl-swatch-bench"));
-        lb.appendChild(document.createTextNode(perf.benchmark));
-        legend.appendChild(lb);
-      }
-      note.textContent = "Cumulative percent change from the first date of the selected period. Model portfolio, reported in percent.";
+      [["dl-swatch-model", "Model portfolio"], ["dl-swatch-bench", perf.benchmark], ["dl-swatch-bench2", perf.benchmark2]].forEach(function (pair) {
+        var li = el("li", "dl-legend-item");
+        li.appendChild(el("span", "dl-swatch " + pair[0]));
+        li.appendChild(document.createTextNode(pair[1]));
+        legend.appendChild(li);
+      });
+      note.textContent = (perf.methodology ? perf.methodology + " " : "") +
+        "The chart shows cumulative percent change from the first date of the selected period. Hypothetical simulated model portfolio.";
     }
 
     onChange(render);
@@ -970,8 +1042,15 @@
       else if (ok) set("sum-period", longDate(P.series[0].date) + " to " + longDate(P.series[P.series.length - 1].date), true);
       else set("sum-period", UNAVAILABLE, false);
       set("sum-model", ok && isNum(sm.model_return_pct) ? fmtReturn(sm.model_return_pct) : UNAVAILABLE, ok && isNum(sm.model_return_pct));
-      set("sum-bench", ok && P.benchmark && isNum(sm.benchmark_return_pct) ? fmtReturn(sm.benchmark_return_pct) + " (" + P.benchmark + ")" : UNAVAILABLE, ok && !!P.benchmark && isNum(sm.benchmark_return_pct));
-      set("sum-rel", ok && P.benchmark && isNum(sm.relative_return_pp) ? (sm.relative_return_pp > 0 ? "+" : sm.relative_return_pp < 0 ? "\u2212" : "") + fmt(Math.abs(sm.relative_return_pp), 2) + " pp" : UNAVAILABLE, ok && !!P.benchmark && isNum(sm.relative_return_pp));
+      function pp(v) { var r = Math.round(v * 100) / 100; return (r === 0 ? "0.00" : (r > 0 ? "+" : "\u2212") + fmt(Math.abs(r), 2)) + " pp"; }
+      var bOk = ok && !!P.benchmark && isNum(sm.benchmark_return_pct);
+      set("sum-bench", bOk ? fmtReturn(sm.benchmark_return_pct) : UNAVAILABLE, bOk);
+      var rOk = ok && !!P.benchmark && isNum(sm.relative_return_pp);
+      set("sum-rel", rOk ? pp(sm.relative_return_pp) : UNAVAILABLE, rOk);
+      var b2Ok = ok && !!P.benchmark2 && isNum(sm.benchmark_secondary_return_pct);
+      set("sum-bench2", b2Ok ? fmtReturn(sm.benchmark_secondary_return_pct) : UNAVAILABLE, b2Ok);
+      var r2Ok = ok && !!P.benchmark2 && isNum(sm.relative_secondary_return_pp);
+      set("sum-rel2", r2Ok ? pp(sm.relative_secondary_return_pp) : UNAVAILABLE, r2Ok);
       set("sum-dd", ok && isNum(sm.max_drawdown_pct) ? fmtReturn(sm.max_drawdown_pct) : UNAVAILABLE, ok && isNum(sm.max_drawdown_pct));
       var H = state.holdings;
       var cell = document.getElementById("sum-alloc");
