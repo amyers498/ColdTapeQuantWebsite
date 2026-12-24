@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /research/edition-template.html
+
+Sitemap: https://coldtapequant.com/sitemap.xml

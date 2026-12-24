@@ -22,17 +22,21 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | `performance.html` | Performance | Model portfolio performance, reported in percent. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with its founder, Adrian Myers. The Desk section (`about.html#the-desk`) shows Adrian Myers as Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. |
 | `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
-| `404.html` | Not found | Simple not-found page using the same header and footer. |
-| `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. |
+| `404.html` | Not found | Simple not-found page using the same header and footer. Marked `noindex`. |
+| `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. Marked `noindex` and omitted from the sitemap. |
+| `robots.txt` | Crawl rules | Allows indexing of the public site, disallows the edition template, and points to the sitemap. |
+| `sitemap.xml` | Sitemap | Lists the five public HTML pages with `lastmod` `2026-12-23`. |
 
 Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon. The default ribbon reads `PRE-LAUNCH · Officially launching January 4, 2027`. With `body.season-christmas`, it reads `Merry Christmas from Cold Tape Quantitative · PRE-LAUNCH · Officially launching January 4, 2027`.
+
+Public pages (`index.html`, `research.html`, `performance.html`, `about.html`, `disclosures.html`) include Open Graph and Twitter/X Card tags. The share image is `assets/img/og-card.png` (1200×630). `index.html` and `about.html` include Organization JSON-LD; `index.html` also includes WebSite JSON-LD. Page titles, meta descriptions, and social-card copy use “independent quantitative research desk” and “public model portfolio.”
 
 ## Structure
 
 ```
 site/
   index.html  research.html  performance.html  about.html  disclosures.html  404.html
-  CNAME
+  robots.txt  sitemap.xml  CNAME
   css/site.css  css/data-layer.css  css/season.css
   js/site.js  js/data-layer.js  js/archive-filters.js  js/desk.js
   js/holdings.js  js/archive.js
@@ -42,7 +46,7 @@ site/
   research/edition-template.html
   research/editions/     HTML editions, added after launch
   research/pdf/          matching PDFs, added after launch
-  assets/img/            official logo lockups, Option B monogram, favicons
+  assets/img/            official logo lockups, Option B monogram, favicons, og-card.png
   assets/fonts/          Cormorant Garamond (variable) and Source Sans Pro, subset to WOFF
   README.md
   .gitignore
@@ -140,6 +144,7 @@ X, Instagram, and LinkedIn are named in the footer and remain inactive. The inte
 ## Domains
 
 - Canonical domain: **coldtapequant.com** (set in each page's `<link rel="canonical">` and in the repository-root `CNAME` file for GitHub Pages).
+- Crawl files: `https://coldtapequant.com/robots.txt` and `https://coldtapequant.com/sitemap.xml`.
 - Planned: **coldtapequantitative.com** will be bought later and will **redirect to coldtapequant.com**. This is documented only. No DNS or redirect has been configured for that planned domain.
 
 ## Repository readiness
