@@ -1,5 +1,5 @@
-/* Cold Tape Quantitative — restrained site motion and navigation.
-   Self-hosted. No third-party requests. Honors prefers-reduced-motion. */
+/* Cold Tape Quantitative — restrained site motion, navigation, and newsletter signup.
+   Self-hosted, except the Kit form POST on pages that carry the signup. Honors prefers-reduced-motion. */
 (function () {
   "use strict";
 
@@ -118,9 +118,87 @@
     });
   }
 
+  var SUBSCRIBE_SUCCESS = "Check your inbox to confirm your subscription to Cold Tape Quantitative research letters.";
+  var SUBSCRIBE_ERROR = "The subscription could not be completed. Please try again.";
+
+  function setSubscribeStatus(form, message, kind) {
+    var status = form.querySelector(".subscribe-status");
+    if (!status) return;
+    status.hidden = !message;
+    status.textContent = message || "";
+    status.classList.toggle("is-success", kind === "success");
+    status.classList.toggle("is-error", kind === "error");
+  }
+
+  function setSubscribeBusy(form, busy) {
+    var button = form.querySelector("[type='submit']");
+    var input = form.querySelector("input[name='email_address']");
+    form.classList.toggle("is-submitting", busy);
+    if (button) {
+      button.disabled = busy;
+      if (busy) button.setAttribute("aria-busy", "true");
+      else button.removeAttribute("aria-busy");
+    }
+    if (input) input.readOnly = busy;
+  }
+
+  function submitSubscribeForm(form) {
+    setSubscribeBusy(form, true);
+    setSubscribeStatus(form, "Sending.", "");
+
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    }).then(function (response) {
+      return response.json().then(function (payload) {
+        return { ok: response.ok, payload: payload };
+      }, function () {
+        return { ok: response.ok, payload: null };
+      });
+    }).then(function (result) {
+      var payload = result.payload || {};
+      if (result.ok && payload.status === "success") {
+        form.classList.add("is-complete");
+        setSubscribeBusy(form, false);
+        setSubscribeStatus(form, SUBSCRIBE_SUCCESS, "success");
+        return;
+      }
+      setSubscribeBusy(form, false);
+      setSubscribeStatus(form, SUBSCRIBE_ERROR, "error");
+    }).catch(function () {
+      /* Network or CORS failure: fall back to a native form POST. */
+      setSubscribeBusy(form, false);
+      HTMLFormElement.prototype.submit.call(form);
+    });
+  }
+
+  function setupSubscribeForms() {
+    var forms = document.querySelectorAll("form.subscribe-form");
+    if (!forms.length || typeof window.fetch !== "function" || typeof window.FormData !== "function") return;
+
+    Array.prototype.forEach.call(forms, function (form) {
+      form.addEventListener("submit", function (event) {
+        if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+          if (typeof form.reportValidity === "function") form.reportValidity();
+          return;
+        }
+        event.preventDefault();
+        if (form.classList.contains("is-submitting") || form.classList.contains("is-complete")) return;
+        submitSubscribeForm(form);
+      });
+    });
+
+    if (window.location.hash === "#subscribe") {
+      var section = document.getElementById("subscribe");
+      if (section) section.classList.add("is-visible");
+    }
+  }
+
   cleanAddressBar();
   markCurrentNav();
   setupPageTransitions();
   setupScrollReveals();
   setupNavHover();
+  setupSubscribeForms();
 })();
