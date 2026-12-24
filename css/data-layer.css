@@ -58,8 +58,12 @@
 .dl-empty-text { font-family: var(--serif); font-style: italic; font-size: 34px; fill: var(--cream); }
 .dl-empty-sub { font-family: var(--sans); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; fill: var(--dl-bronze-soft); }
 .dl-line-model { fill: none; stroke: var(--dl-bronze-soft); stroke-width: 2; }
-.dl-line-bench { fill: none; stroke: #B9BFC9; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dl-line-bench { fill: none; stroke: #D9DEE6; stroke-width: 1.75; }
+.dl-line-bench2 { fill: none; stroke: #7FA3CC; stroke-width: 3.25; stroke-dasharray: 7 6; stroke-linecap: butt; }
 .dl-dot-model { fill: var(--dl-bronze-soft); stroke: var(--navy); stroke-width: 1.5; }
+.dl-dot-bench { fill: #D9DEE6; stroke: var(--navy); stroke-width: 1.25; }
+.dl-dot-bench2 { fill: var(--navy); stroke: #7FA3CC; stroke-width: 1.75; }
+.dl-tick-x { letter-spacing: .01em; }
 .dl-cross { stroke: rgba(250, 248, 243, .45); stroke-width: 1; }
 .dl-hit { fill: transparent; cursor: crosshair; }
 .dl-hit:focus { outline: none; }
@@ -74,7 +78,11 @@
 .dl-panel-note { font-family: var(--sans); font-size: .84rem; line-height: 1.55; color: var(--muted-on-navy); margin: 0; max-width: 62em; }
 .dl-swatch { display: inline-block; width: 14px; height: 10px; flex: none; }
 .dl-swatch-model { background: var(--dl-bronze-soft); height: 3px; }
-.dl-swatch-bench { height: 0; border-top: 2px dashed #B9BFC9; }
+.dl-swatch-bench { background: #D9DEE6; height: 2px; }
+.dl-swatch-bench2 { height: 0; border-top: 3px dashed #7FA3CC; }
+.dl-chart-legend { row-gap: 10px; }
+.dl-legend-item { white-space: nowrap; padding: 2px 0; }
+.dl-methodology { font-family: var(--sans); font-size: .8rem; }
 
 /* ---------- controls on cream ---------- */
 .dl-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 14px 28px; flex-wrap: wrap; margin-bottom: 22px; }
@@ -271,3 +279,14 @@ html.js.dl-motion .dl-cmp-bar { transform-box: fill-box; animation: dl-bar-in .6
 /* Weights above 100% of equity: the bar spans the summed weights, cash is Data unavailable. */
 .dl-seg { flex-shrink: 0; }
 .dl-alloc-bar.is-over .dl-seg { flex-shrink: 1; }
+
+/* RC-14: KPI strip labels for long benchmark names wrap without colliding with neighbours. */
+.dl-readout { min-width: 0; }
+.dl-readout-label { line-height: 1.45; overflow-wrap: anywhere; hyphens: manual; }
+.dl-readout-sub { line-height: 1.45; }
+.dl-chart svg text { paint-order: normal; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .dl-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dl-readout:nth-child(3) { border-left: 0; padding-left: 0; }
+  .dl-readout:nth-child(n+3) { border-top: 1px solid var(--dl-line); }
+}
