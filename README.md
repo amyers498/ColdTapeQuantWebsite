@@ -27,7 +27,7 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | `robots.txt` | Crawl rules | Allows indexing of the public site, disallows the edition template, and points to the sitemap. |
 | `sitemap.xml` | Sitemap | Lists the five public HTML pages with `lastmod` `2026-12-23`. |
 
-Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon. The default ribbon reads `PRE-LAUNCH · Officially launching January 4, 2027`. With `body.season-christmas`, it reads `Merry Christmas from Cold Tape Quantitative · PRE-LAUNCH · Officially launching January 4, 2027`.
+Every page carries the full standard disclaimer and the standalone legend in the footer, and a pre-launch ribbon. The default ribbon reads `PRE-LAUNCH · Officially launching January 4, 2027`. With `body.season-newyear`, it reads `New Year · Opening season 2027 · PRE-LAUNCH · Officially launching January 4, 2027`.
 
 Public pages (`index.html`, `research.html`, `performance.html`, `about.html`, `disclosures.html`) include Open Graph and Twitter/X Card tags. The share image is `assets/img/og-card.png` (1200×630). `index.html` and `about.html` include Organization JSON-LD; `index.html` also includes WebSite JSON-LD. Page titles, meta descriptions, and social-card copy use “independent quantitative research desk” and “public model portfolio.”
 
@@ -158,7 +158,7 @@ This repository is the public static site for Cold Tape Quantitative at `coldtap
 ## Before official launch (checklist)
 
 - Keep the pre-launch ribbon (`.draft-ribbon` block in each page) until the January 4, 2027 launch. Remove it only with Founder approval.
-- Seasonal theme: each page currently uses `body.season-christmas` and `css/season.css`. Change or remove that body class on every page to swap or turn the theme off.
+- Seasonal theme: each page currently uses `body.season-newyear` and `css/season.css` for a quiet New Year / 2027 opening-season accent. Remove that body class on every page to turn the theme off.
 - Replace "Data unavailable" on the performance page only with verified, percentages-only figures.
 - Update holdings by replacing `data/holdings.json` with the sanitized snapshot generated on the desk side. Never place API credentials in the site.
 - Add `data/performance.json` only when a verified percentages-only series exists. Do not invent performance figures.

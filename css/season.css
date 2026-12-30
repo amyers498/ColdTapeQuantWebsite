@@ -1,138 +1,99 @@
 /* Cold Tape Quantitative — seasonal theme
-   Toggle: set the body class to season-christmas, season-newyear, or remove it.
-   Palette stays Heritage Institutional Serif: navy #0C1B33 · bronze #9A7B4F · cream #FAF8F3.
-   Pine is used only as a hairline accent. Motion honors prefers-reduced-motion. */
-
-:root {
-  --season-pine: #3D5346;
-  --season-gold: #C4A87C;
-}
+   New Year / 2027 opening season. Toggle: body.season-newyear, or remove the class.
+   Palette stays Concept 04 / Heritage Institutional Serif:
+   navy #0C1B33 · bronze #9A7B4F · cream #FAF8F3.
+   No motion is used, so prefers-reduced-motion needs no extra treatment. */
 
 .ribbon-season { display: none; }
 
-/* ---------- Christmas ---------- */
-body.season-christmas .ribbon-default { display: none; }
-body.season-christmas .ribbon-season { display: inline; }
+body.season-newyear .ribbon-default { display: none; }
+body.season-newyear .ribbon-season { display: inline; }
 
-body.season-christmas .draft-ribbon {
-  letter-spacing: .12em;
+body.season-newyear .draft-ribbon {
+  letter-spacing: .14em;
   line-height: 1.45;
   padding-top: 9px;
   padding-bottom: 9px;
-  box-shadow: inset 0 -1px 0 var(--season-gold), inset 0 -2px 0 rgba(61, 83, 70, .7);
+  box-shadow: inset 0 -1px 0 var(--bronze-on-navy), inset 0 -2px 0 rgba(154, 123, 79, .35);
 }
 
-body.season-christmas .site-header {
+body.season-newyear .site-header {
   position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--bronze);
-  box-shadow: 0 2px 0 rgba(61, 83, 70, .55);
+  border-bottom-color: var(--bronze);
+  box-shadow: 0 1px 0 rgba(12, 27, 51, .08);
 }
 
-body.season-christmas .site-header::before,
-body.season-christmas .hero::before,
-body.season-christmas .page-head::before {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
-  font-family: var(--serif);
-  line-height: 1;
-  color: var(--bronze);
-}
-
-body.season-christmas .site-header .wrap,
-body.season-christmas .hero .wrap,
-body.season-christmas .page-head .wrap {
+body.season-newyear .site-header .wrap,
+body.season-newyear .hero .wrap,
+body.season-newyear .page-head .wrap {
   position: relative;
   z-index: 1;
 }
 
-/* Delicate winter stars in unused header/hero space */
-body.season-christmas .site-header::before {
-  content: "✦";
-  top: 10px;
-  right: clamp(16px, 3vw, 36px);
-  font-size: .78rem;
-  opacity: .7;
-}
-
-body.season-christmas .hero,
-body.season-christmas .page-head {
+body.season-newyear .hero,
+body.season-newyear .page-head {
   position: relative;
   overflow: hidden;
 }
 
-body.season-christmas .hero::before,
-body.season-christmas .page-head::before {
-  content: "✧";
-  top: 22px;
-  left: clamp(18px, 4vw, 48px);
-  font-size: .85rem;
-  opacity: .55;
-}
-
-body.season-christmas .hero::after,
-body.season-christmas .page-head::after {
-  content: "✦  ·  ✧";
+/* Quiet year mark in unused hero and page-head space */
+body.season-newyear .hero::after,
+body.season-newyear .page-head::after {
+  content: "2027";
   position: absolute;
-  top: 20px;
-  right: clamp(20px, 6vw, 72px);
-  font-size: .72rem;
+  top: 18px;
+  right: clamp(18px, 5vw, 56px);
+  font-family: var(--sans);
+  font-size: .68rem;
+  font-weight: 600;
   letter-spacing: .28em;
   line-height: 1;
-  color: var(--bronze);
-  opacity: .58;
+  color: var(--bronze-ink);
+  opacity: .55;
   pointer-events: none;
   z-index: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body.season-christmas .site-header::before,
-  body.season-christmas .hero::before,
-  body.season-christmas .page-head::before,
-  body.season-christmas .hero::after,
-  body.season-christmas .page-head::after {
-    animation: season-star-twinkle 7s ease-in-out infinite;
-  }
-}
-
-@keyframes season-star-twinkle {
-  0%, 100% { opacity: .42; }
-  50% { opacity: .72; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.season-christmas .site-header::before,
-  body.season-christmas .hero::before,
-  body.season-christmas .page-head::before,
-  body.season-christmas .hero::after,
-  body.season-christmas .page-head::after {
-    animation: none;
-  }
+body.season-newyear .hero::before,
+body.season-newyear .page-head::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  right: clamp(18px, 5vw, 56px);
+  width: 42px;
+  height: 1px;
+  background: var(--bronze);
+  opacity: .7;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (max-width: 720px) {
-  body.season-christmas .draft-ribbon {
-    letter-spacing: .06em;
+  body.season-newyear .draft-ribbon {
+    letter-spacing: .08em;
     font-size: .66rem;
   }
-  body.season-christmas .ribbon-season {
+  body.season-newyear .ribbon-season {
     display: inline-block;
     max-width: 34em;
   }
-  body.season-christmas .hero::after,
-  body.season-christmas .page-head::after {
+  body.season-newyear .hero::after,
+  body.season-newyear .page-head::after {
     top: 12px;
+    right: 16px;
+  }
+  body.season-newyear .hero::before,
+  body.season-newyear .page-head::before {
+    top: 22px;
     right: 16px;
   }
 }
 
 @media print {
-  body.season-christmas .site-header::before,
-  body.season-christmas .hero::before,
-  body.season-christmas .page-head::before,
-  body.season-christmas .hero::after,
-  body.season-christmas .page-head::after {
+  body.season-newyear .hero::before,
+  body.season-newyear .page-head::before,
+  body.season-newyear .hero::after,
+  body.season-newyear .page-head::after {
     display: none;
   }
 }
