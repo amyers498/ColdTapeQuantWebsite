@@ -21,7 +21,7 @@ Then open http://127.0.0.1:8765/ in a browser. A local server is required for th
 | `research.html` | Research & Publications | Newsletter signup (`#subscribe`) near the top, pre-launch status (no reports posted until after January 4, 2027), planned cadence table (regular weekly report; monthly; quarterly in April, July, October; annual in January), edition structure from the editorial template, archive listing with cadence filters. Editions are readable inline on this page, with a PDF link and the standing AI-and-Founder line. No report bodies are posted before launch. |
 | `performance.html` | Performance | Model portfolio performance, reported in percent. Reads `data/holdings.json` and optional `data/performance.json`. With no verified performance series, the cumulative-return chart shows **Data unavailable**. Reporting standard, full Publisher's Exemption disclaimer and standalone legend. |
 | `about.html` | About & Method | Independent research firm powered by AI, with its founder, Adrian Myers. The Desk section (`about.html#the-desk`) shows Adrian Myers as Founder, Robert as COO AI desk, and the specialist AI desks. Focus areas, method, model portfolio books. |
-| `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical paper model explanation, real-money holdings sentence, verification policy, standalone legend. |
+| `disclosures.html` | Disclosures | Standard Publisher's Exemption disclaimer, impersonal/educational statement, hypothetical simulated model portfolio explanation, real-money holdings sentence, verification policy, standalone legend. |
 | `404.html` | Not found | Simple not-found page using the same header and footer. Marked `noindex`. |
 | `research/edition-template.html` | Edition template | Placeholder structure for a future HTML edition. Includes the standing line that the edition was prepared by CTQ's AI research desks under the Founder's mandate and reviewed by the Founder before publication. No report content. Marked `noindex` and omitted from the sitemap. |
 | `robots.txt` | Crawl rules | Allows indexing of the public site, disallows the edition template, and points to the sitemap. |
@@ -78,7 +78,7 @@ Schema:
   "status": "available",
   "as_of": "ISO 8601 timestamp",
   "as_of_label": "human-readable Central Time label",
-  "model": "Hypothetical paper model portfolio",
+  "model": "hypothetical simulated model portfolio",
   "holdings": [
     {"ticker": "XOM", "book": "Core" | "Tactical" | "Meme", "weight_pct": number, "return_pct": number}
   ]
@@ -139,11 +139,11 @@ Home (`/#subscribe`) and Research (`/research#subscribe`) carry a native HTML fo
 - Only verified desk data. No verified performance dataset was found, so the performance summary shows "Data unavailable". `data/holdings.json` is the sanitized snapshot generated on the desk side and currently records the available snapshot.
 - Standard disclaimer, verbatim:
 
-  > Cold Tape Quantitative ("CTQ") is an independent research publication—not a registered investment adviser, broker-dealer, or fiduciary—published solely for impersonal, educational, and informational purposes under the Publisher's Exemption, not as investment advice or a solicitation. All portfolio weights and returns reflect a hypothetical paper-trading model portfolio reported strictly in percentages, and simulated performance is not indicative of future results. CTQ or its founder may hold or trade mentioned securities, options, or digital assets in real-money accounts without notice.
+  > Cold Tape Quantitative ("CTQ") is an independent research publication—not a registered investment adviser, broker-dealer, or fiduciary—published solely for impersonal, educational, and informational purposes under the Publisher's Exemption, not as investment advice or a solicitation. All portfolio weights and returns reflect a hypothetical simulated model portfolio reported strictly in percentages, and simulated performance is not indicative of future results. CTQ or its founder may hold or trade mentioned securities, options, or digital assets in real-money accounts without notice.
 
 - Standalone legend, verbatim:
 
-  > Impersonal research, not advice (non-RIA) · Hypothetical paper model (% only) · CTQ or its founder may hold or trade mentioned assets in real-money accounts without notice.
+  > Impersonal research, not advice (non-RIA) · Hypothetical simulated model portfolio (% only) · CTQ or its founder may hold or trade mentioned assets in real-money accounts without notice.
 
 ## Domains
 

@@ -63,7 +63,7 @@
       data.schema === "ctq-public-holdings" &&
       data.version === 1 &&
       (data.status === "available" || data.status === "unavailable") &&
-      data.model === "Hypothetical paper model portfolio" &&
+      data.model === "hypothetical simulated model portfolio" &&
       Array.isArray(data.holdings)
     );
   }

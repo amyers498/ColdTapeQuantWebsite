@@ -4,7 +4,7 @@
   "status": "available",
   "as_of": "2026-12-29T15:00:00-06:00",
   "as_of_label": "December 29, 2026, 3:00 PM CT",
-  "model": "Hypothetical paper model portfolio",
+  "model": "hypothetical simulated model portfolio",
   "holdings": [
     {
       "ticker": "XOM",

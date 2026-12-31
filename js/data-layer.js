@@ -82,7 +82,7 @@
     if (!isObj(data) || !onlyKeys(data, HOLD_TOP)) return out;
     if (data.schema !== "ctq-public-holdings" || data.version !== 1) return out;
     if (data.status !== "available" && data.status !== "unavailable") return out;
-    if (data.model !== "Hypothetical paper model portfolio" || !Array.isArray(data.holdings)) return out;
+    if (data.model !== "hypothetical simulated model portfolio" || !Array.isArray(data.holdings)) return out;
     out.label = typeof data.as_of_label === "string" && data.as_of_label.trim()
       ? data.as_of_label.trim() : (typeof data.as_of === "string" ? data.as_of : "");
     if (data.status !== "available") return out;
@@ -127,7 +127,7 @@
     if (!isObj(data) || !onlyKeys(data, PERF_TOP)) return out;
     if (data.schema !== "ctq-public-performance" || data.version !== 1) return out;
     if (data.status !== "available" && data.status !== "unavailable") return out;
-    if (data.model !== "Hypothetical paper model portfolio") return out;
+    if (data.model !== "hypothetical simulated model portfolio") return out;
     out.label = typeof data.as_of_label === "string" ? data.as_of_label.trim() : "";
     out.methodology = typeof data.methodology === "string" ? data.methodology.trim() : "";
     if (data.summary != null) {
@@ -502,7 +502,7 @@
         legend.appendChild(li);
       });
       note.textContent = (perf.methodology ? perf.methodology + " " : "") +
-        "The chart shows cumulative percent change from the first date of the selected period. Hypothetical simulated model portfolio, run alongside real-money trading.";
+        "The chart shows cumulative percent change from the first date of the selected period. Hypothetical simulated model portfolio.";
     }
 
     onChange(render);
