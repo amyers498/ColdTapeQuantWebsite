@@ -1,56 +1,6 @@
 {
   "schema": "ctq-public-performance",
   "version": 1,
-  "status": "available",
-  "as_of": "2026-12-29T15:00:00-06:00",
-  "as_of_label": "December 29, 2026, 3:00 PM CT",
-  "model": "hypothetical simulated model portfolio",
-  "benchmark": "SPY (Total Return)",
-  "benchmark_secondary": "S&P 500 (Total Return)",
-  "return_basis": "total_return",
-  "methodology": "All three series are total return, measured close-to-close on official US market closes from the baseline date (0.00%), and reported in percent. The model portfolio is total return because distributions accrue to model cash. SPY (Total Return) uses dividend-adjusted consolidated daily closes. S&P 500 (Total Return) uses the S&P 500 Total Return index.",
-  "period": {
-    "start": "2026-12-22",
-    "end": "2026-12-29"
-  },
-  "summary": {
-    "model_return_pct": 0.0941,
-    "benchmark_return_pct": 1.0388,
-    "relative_return_pp": -0.9447,
-    "benchmark_secondary_return_pct": 1.0431,
-    "relative_secondary_return_pp": -0.9490,
-    "max_drawdown_pct": 0.0000
-  },
-  "series": [
-    {
-      "date": "2026-12-22",
-      "model_cumulative_pct": 0.0,
-      "benchmark_cumulative_pct": 0.0,
-      "benchmark_secondary_cumulative_pct": 0.0
-    },
-    {
-      "date": "2026-12-23",
-      "model_cumulative_pct": 0.0033,
-      "benchmark_cumulative_pct": 0.7877,
-      "benchmark_secondary_cumulative_pct": 0.8273
-    },
-    {
-      "date": "2026-12-24",
-      "model_cumulative_pct": 0.0266,
-      "benchmark_cumulative_pct": 1.5823,
-      "benchmark_secondary_cumulative_pct": 1.5492
-    },
-    {
-      "date": "2026-12-28",
-      "model_cumulative_pct": 0.0580,
-      "benchmark_cumulative_pct": 1.3558,
-      "benchmark_secondary_cumulative_pct": 1.3909
-    },
-    {
-      "date": "2026-12-29",
-      "model_cumulative_pct": 0.0941,
-      "benchmark_cumulative_pct": 1.0388,
-      "benchmark_secondary_cumulative_pct": 1.0431
-    }
-  ]
+  "status": "unavailable",
+  "model": "hypothetical simulated model portfolio"
 }
