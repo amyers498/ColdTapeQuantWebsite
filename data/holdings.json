@@ -1,7 +1,16 @@
 {
   "schema": "ctq-public-holdings",
   "version": 1,
-  "status": "unavailable",
+  "status": "available",
+  "as_of": "2026-12-31T15:00:00-06:00",
+  "as_of_label": "December 31, 2026, 3:00 PM CT",
   "model": "hypothetical simulated model portfolio",
-  "holdings": []
+  "holdings": [
+    {
+      "ticker": "XOM",
+      "book": "Core",
+      "weight_pct": 4.11,
+      "return_pct": 2.92
+    }
+  ]
 }
